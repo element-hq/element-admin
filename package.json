@@ -55,7 +55,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@formatjs/cli": "6.20.0",
     "@formatjs/icu-messageformat-parser": "3.5.23",
     "@formatjs/unplugin": "1.2.22",
