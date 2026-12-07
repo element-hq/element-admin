@@ -8,40 +8,61 @@ import * as v from "valibot";
 /**
  * The runtime-defineable configuration
  *
- * This is stored in the 'APP_CONFIG_BASE64' global as a base64'd JSON object
+ * This is stored as a base64'd JSON object in the `data-config` attribute of
+ * the `#app` element, which `docker/replace-config.sh` sets at container start.
  */
 const AppConfigSchema = v.object({
-  serverName: v.nullable(
-    v.pipe(
-      v.string(),
-      v.trim(),
-      v.transform((s) => (s === "" ? null : s)),
-    ),
+  serverName: v.pipe(
+    v.optional(v.string(), ""),
+    v.trim(),
+    v.transform((s) => (s === "" ? null : s)),
   ),
 });
 
-type AppConfig = v.InferOutput<typeof AppConfigSchema>;
+export type AppConfig = v.InferOutput<typeof AppConfigSchema>;
 
-interface IWindow {
-  APP_CONFIG_BASE64?: string;
-}
-
-let appConfig: AppConfig = {
+const defaultConfig: AppConfig = {
   serverName: null,
 };
 
-const configSource = (globalThis as IWindow).APP_CONFIG_BASE64;
-if (configSource !== "APP_CONFIG_PLACEHOLDER" && configSource) {
-  try {
-    appConfig = v.parse(AppConfigSchema, JSON.parse(atob(configSource)));
-  } catch (error) {
-    console.warn(
-      "Failed to parse configuration, falling back to the default configuration",
-      error,
-    );
-  }
-} else {
-  console.log("Using default configuration");
-}
+// Must be kept in sync with index.html and docker/replace-config.sh
+const PLACEHOLDER = "APP_CONFIG_PLACEHOLDER";
 
-export default appConfig;
+/**
+ * The `dataset` of the `#app` element
+ */
+const DatasetSchema = v.object({
+  config: v.pipe(
+    v.optional(v.string(), PLACEHOLDER),
+    v.union([
+      // If we see the placeholder, nothing injected a configuration: use an
+      // empty one, so that the defaults apply
+      v.pipe(
+        v.literal(PLACEHOLDER),
+        v.transform(() => ({})),
+      ),
+      v.pipe(v.string(), v.base64(), v.transform(atob), v.parseJson()),
+    ]),
+    AppConfigSchema,
+  ),
+});
+
+/**
+ * Parse the configuration from the `dataset` of the `#app` element, falling
+ * back to the defaults if it is invalid
+ *
+ * @param dataset The `dataset` of the element
+ * @returns The parsed configuration
+ */
+export const parseConfig = (dataset: DOMStringMap): AppConfig => {
+  const result = v.safeParse(DatasetSchema, dataset);
+  if (result.success) {
+    return result.output.config;
+  }
+
+  console.warn(
+    "Failed to parse configuration, falling back to the default configuration",
+    result.issues,
+  );
+  return defaultConfig;
+};

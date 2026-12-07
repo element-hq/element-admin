@@ -16,14 +16,14 @@ import { preload } from "react-dom";
 import { Toaster } from "@/components/toast";
 import { IntlProvider } from "@/intl";
 import { queryClient } from "@/query";
-import { router } from "@/router";
+import type { AppRouter } from "@/router";
 import style from "@/styles.css?url";
 import LoadingFallback from "@/ui/loading-fallback";
 
 // Start pre-loading the style as soon as possible
 preload(style, { as: "style" });
 
-export function App() {
+export function App({ router }: { router: AppRouter }) {
   return (
     <StrictMode>
       <Suspense fallback={<LoadingFallback />}>

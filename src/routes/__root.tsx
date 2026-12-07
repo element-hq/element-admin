@@ -8,6 +8,7 @@ import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
 import { useLayoutEffect } from "react";
 import { defineMessage, useIntl } from "react-intl";
 
+import type { AppConfig } from "@/config";
 import { GenericError } from "@/ui/errors";
 import {
   formatBreadcrumbs,
@@ -16,6 +17,7 @@ import {
 
 interface RouterContext {
   queryClient: QueryClient;
+  config: AppConfig;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
