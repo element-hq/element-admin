@@ -25,6 +25,13 @@ body {
   color: var(--cpd-color-text-primary);
 }
 
+/* Scroll lock behind modals, set by src/utils/remove-scroll-bar.ts */
+body[data-scroll-locked] {
+  overflow: hidden !important;
+  overscroll-behavior: contain;
+  margin-right: var(--removed-body-scroll-bar-size) !important;
+}
+
 @theme {
   --color-text-primary: var(--cpd-color-text-primary);
   --color-text-secondary: var(--cpd-color-text-secondary);

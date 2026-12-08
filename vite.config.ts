@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
+import { fileURLToPath } from "node:url";
+
 import tailwindcss from "@tailwindcss/vite";
 import { devtools as tanstackDevtools } from "@tanstack/devtools-vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -23,15 +25,25 @@ export default defineConfig(({ mode }) => ({
 
   resolve: {
     tsconfigPaths: true,
-    alias:
-      mode === "production"
-        ? {
+    alias: [
+      // A stub that injects no <style> element, unlike the package.
+      {
+        find: /^react-remove-scroll-bar(\/constants)?$/,
+        replacement: fileURLToPath(
+          new URL("src/utils/remove-scroll-bar.ts", import.meta.url),
+        ),
+      },
+      ...(mode === "production"
+        ? [
             // We load the translations from the compiled files, so we don't need the
             // message parser, which reduces the bundle size
-            "@formatjs/icu-messageformat-parser":
-              "@formatjs/icu-messageformat-parser/no-parser.js",
-          }
-        : [],
+            {
+              find: "@formatjs/icu-messageformat-parser",
+              replacement: "@formatjs/icu-messageformat-parser/no-parser.js",
+            },
+          ]
+        : []),
+    ],
   },
 
   plugins: [
