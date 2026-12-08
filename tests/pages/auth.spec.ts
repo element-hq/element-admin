@@ -5,7 +5,7 @@
 import type { Page } from "@playwright/test";
 import { http, HttpResponse, type RequestHandler } from "msw";
 
-import { heading } from "../helpers";
+import { heading, injectConfig } from "../helpers";
 import { loginAs } from "../mocks/auth";
 import { masFailing, matrixFailing } from "../mocks/failing";
 import {
@@ -41,6 +41,17 @@ test.describe("authentication", () => {
 
     await expect(page.getByRole("heading", heading("Dashboard"))).toBeVisible();
     await expect(page).toHaveURL("/");
+  });
+
+  test("uses the server name from the injected configuration", async ({
+    page,
+  }) => {
+    await injectConfig(page, { serverName: SERVER_NAME });
+    await page.goto("/login");
+
+    const serverName = page.getByLabel("Server name");
+    await expect(serverName).toHaveValue(SERVER_NAME);
+    await expect(serverName).not.toBeEditable();
   });
 
   test("signing out revokes the refresh token", async ({ page, network }) => {

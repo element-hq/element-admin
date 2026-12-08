@@ -41,7 +41,12 @@ const DatasetSchema = v.object({
         v.literal(PLACEHOLDER),
         v.transform(() => ({})),
       ),
-      v.pipe(v.string(), v.base64(), v.transform(atob), v.parseJson()),
+      v.pipe(
+        v.string(),
+        v.base64(),
+        v.transform((encoded) => atob(encoded)),
+        v.parseJson(),
+      ),
     ]),
     AppConfigSchema,
   ),
