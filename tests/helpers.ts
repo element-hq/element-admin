@@ -39,3 +39,29 @@ export const expectRowCount = async (
 /** The SBG allowlist page's subtitle, which identifies that federation tab. */
 export const ALLOWLIST_SUBTITLE =
   "List of patterns allowed to federate with you";
+
+/**
+ * Injects a runtime configuration in every document the app serves, as
+ * `docker/replace-config.sh` does. Page routes run before the context routes
+ * MSW installs, so everything else falls through to it.
+ */
+export const injectConfig = async (
+  page: Page,
+  config: Record<string, unknown>,
+): Promise<void> => {
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() !== "document") {
+      await route.fallback();
+      return;
+    }
+    const response = await route.fetch();
+    const html = await response.text();
+    await route.fulfill({
+      response,
+      body: html.replace(
+        "APP_CONFIG_PLACEHOLDER",
+        btoa(JSON.stringify(config)),
+      ),
+    });
+  });
+};
