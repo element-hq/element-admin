@@ -33,6 +33,17 @@
     "no-prototype-builtins": "error",
     "no-redeclare": "error",
     "no-regex-spaces": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react-hot-toast",
+            "message": "Use react-hot-toast/headless: the main entry has a separate toast store and injects a <style> element at runtime."
+          }
+        ]
+      }
+    ],
     "react/display-name": "error",
     "react/jsx-no-target-blank": "error",
     "react/no-unescaped-entities": "error",

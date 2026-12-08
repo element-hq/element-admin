@@ -34,7 +34,7 @@ import {
   Text,
 } from "@vector-im/compound-web";
 import { Suspense, useCallback, useMemo, useState } from "react";
-import { toast } from "react-hot-toast";
+import { toast } from "react-hot-toast/headless";
 import { defineMessage, FormattedMessage, useIntl } from "react-intl";
 import * as v from "valibot";
 
