@@ -97,6 +97,7 @@
     "entry": [
       "src/base.css!",
       "src/prerender.tsx!",
+      "src/utils/remove-scroll-bar.ts!",
       "tests/**/*.spec.ts"
     ],
     "project": [
