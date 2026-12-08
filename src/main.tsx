@@ -6,13 +6,16 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 
 import { App } from "@/app";
+import { parseConfig } from "@/config";
 import { preloadLocale } from "@/intl";
-import { router } from "@/router";
+import { createAppRouter } from "@/router";
 
-const rootElement = document.querySelector("#app");
+const rootElement = document.querySelector<HTMLElement>("#app");
 if (!rootElement) {
   throw new Error("Root element not found");
 }
+
+const router = createAppRouter(parseConfig(rootElement.dataset));
 
 // If there is something in the root element, hydrate, else fallback to
 // creating a new root
@@ -29,7 +32,7 @@ if (rootElement.innerHTML) {
       router.load(),
     ]);
 
-    hydrateRoot(rootElement, <App />, {
+    hydrateRoot(rootElement, <App router={router} />, {
       onRecoverableError: (error) => {
         // React doesn't like that we use `renderToString` to render a
         // suspense boundary fallback. This is very much intentional, so we
@@ -48,5 +51,5 @@ if (rootElement.innerHTML) {
   // get rendered; we don't care about pre-loading the router
   const root = createRoot(rootElement);
 
-  root.render(<App />);
+  root.render(<App router={router} />);
 }

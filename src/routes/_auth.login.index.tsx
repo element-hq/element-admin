@@ -13,7 +13,6 @@ import * as v from "valibot";
 
 import { authMetadataQuery, clientRegistration } from "@/api/auth";
 import { wellKnownQuery } from "@/api/matrix";
-import config from "@/config";
 import { CLIENT_METADATA, REDIRECT_URI } from "@/constants";
 import { useAuthStore } from "@/stores/auth";
 import { retryWhileTransient } from "@/utils/retry";
@@ -41,6 +40,7 @@ export const Route = createFileRoute("/_auth/login/")({
 function RouteComponent() {
   const intl = useIntl();
   const { redirect } = Route.useSearch();
+  const { config } = Route.useRouteContext();
   const sessionExpired = useAuthStore((store) => store.sessionExpired);
   const clear = useAuthStore((store) => store.clear);
   const [serverName, setServerName] = useState(config.serverName ?? "");

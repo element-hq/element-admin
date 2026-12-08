@@ -17,7 +17,6 @@ import { authMetadataQuery, revokeToken, tokenRequest } from "@/api/auth";
 import { wellKnownQuery } from "@/api/matrix";
 import { NotLoggedInError, OAuthError, UnauthorizedError } from "@/errors";
 import { queryClient, reset } from "@/query";
-import { router } from "@/router";
 import { randomString } from "@/utils/random";
 import { addTimeout } from "@/utils/signal";
 
@@ -378,19 +377,6 @@ export const useAuthStore = create<AuthStore>()(
 
 export const accessToken = (queryClient: QueryClient, signal?: AbortSignal) =>
   useAuthStore.getState().accessToken(queryClient, signal);
-
-useAuthStore.subscribe((oldState, newState) => {
-  if (!!oldState.credentials !== !!newState.credentials) {
-    // Everything auth-derived is now stale, *except* the /callback route: it
-    // is not auth-derived data, it is the auth transition itself. This
-    // subscriber fires synchronously from inside its loader (via
-    // `saveCredentials`), and an unscoped invalidate would retire that
-    // in-flight loader and re-run it after the one-shot authorization code
-    // has been consumed. Left alone, it finishes with its own redirect,
-    // which re-evaluates all route guards anyway.
-    router.invalidate({ filter: (match) => match.routeId !== "/callback" });
-  }
-});
 
 const onUnauthorized = (
   event: QueryCacheNotifyEvent | MutationCacheNotifyEvent,

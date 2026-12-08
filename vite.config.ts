@@ -126,8 +126,9 @@ function vitePluginPrerender(): Plugin {
       // And swap the div in the index.html with the pre-rendered component
       // This must be kept in sync with index.html
       return html.replace(
-        '<div id="app"></div>',
-        `<div id="app">${rendered}</div>`,
+        /<div id="app"([^>]*)><\/div>/,
+        (_match, attributes: string) =>
+          `<div id="app"${attributes}>${rendered}</div>`,
       );
     },
   };
