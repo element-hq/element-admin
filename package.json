@@ -71,7 +71,7 @@
     "@tanstack/react-pacer-devtools": "0.9.1",
     "@tanstack/react-query-devtools": "5.108.1",
     "@tanstack/react-router-devtools": "1.167.4",
-    "@tanstack/router-plugin": "1.169.0",
+    "@tanstack/router-plugin": "1.170.0",
     "@tsconfig/strictest": "2.0.9",
     "@tsconfig/vite-react": "8.1.2",
     "@types/node": "26.6.6",
