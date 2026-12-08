@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
 import { defineNetworkFixture, type NetworkFixture } from "@msw/playwright";
-import { test as base } from "@playwright/test";
+import { expect, test as base } from "@playwright/test";
 import { http, passthrough } from "msw";
 import { HttpNetworkFrame } from "msw/experimental";
 
@@ -23,6 +23,12 @@ interface Fixtures {
    * a narrow override wins over the deployment.
    */
   network: NetworkFixture;
+
+  /**
+   * Fails the test if the page reports a Content-Security-Policy violation.
+   * `vite preview` sends the production policy, see vite.config.ts.
+   */
+  csp: null;
 }
 
 export const test = base.extend<Fixtures>({
@@ -70,6 +76,37 @@ export const test = base.extend<Fixtures>({
       await network.enable();
       await use(network);
       await network.disable();
+    },
+    { auto: true },
+  ],
+
+  csp: [
+    async ({ page, browserName }, use, testInfo) => {
+      const violations: string[] = [];
+      await page.exposeFunction("reportCspViolation", (violation: string) => {
+        violations.push(violation);
+      });
+      await page.addInitScript(() => {
+        document.addEventListener("securitypolicyviolation", (event) => {
+          void (
+            globalThis as unknown as {
+              reportCspViolation: (violation: string) => Promise<void>;
+            }
+          ).reportCspViolation(
+            `${event.violatedDirective} ${event.blockedURI}`,
+          );
+        });
+      });
+
+      await use(null);
+
+      // Outside of Chromium, Playwright appends a <style> element to the page
+      // before each screenshot, which the policy blocks.
+      if (browserName !== "chromium" && testInfo.tags.includes("@screenshot")) {
+        return;
+      }
+
+      expect(violations).toEqual([]);
     },
     { auto: true },
   ],

@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -46,6 +47,13 @@ export default defineConfig(({ mode }) => ({
     ],
   },
 
+  // The tests run against `vite preview`, so it sends the production CSP.
+  preview: {
+    headers: {
+      "Content-Security-Policy": productionCsp(),
+    },
+  },
+
   plugins: [
     tanstackDevtools(),
     tanstackRouter({
@@ -63,6 +71,16 @@ export default defineConfig(({ mode }) => ({
     vitePluginPrerender(),
   ],
 }));
+
+/** The Content-Security-Policy from `public/_headers` */
+function productionCsp(): string {
+  const headers = readFileSync(new URL("public/_headers", import.meta.url), {
+    encoding: "utf8",
+  });
+  const csp = /^\s*Content-Security-Policy:\s*(.+)$/m.exec(headers)?.[1];
+  if (!csp) throw new Error("No Content-Security-Policy in public/_headers");
+  return csp;
+}
 
 /** Plugin to pre-render the react root with the suspense boundary at build-time */
 function vitePluginPrerender(): Plugin {
