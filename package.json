@@ -91,7 +91,7 @@
     "stylelint-config-tailwindcss": "1.0.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "vite": "8.4.0"
   },
   "knip": {
     "entry": [
