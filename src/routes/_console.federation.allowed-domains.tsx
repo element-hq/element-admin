@@ -18,7 +18,7 @@ import {
   Text,
 } from "@vector-im/compound-web";
 import { useRef, useState } from "react";
-import { toast } from "react-hot-toast";
+import { toast } from "react-hot-toast/headless";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import { essVersionQuery, useEssVariant } from "@/api/ess";

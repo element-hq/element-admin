@@ -34,7 +34,7 @@ import {
   Tooltip,
 } from "@vector-im/compound-web";
 import { Suspense, useCallback, useRef, useState } from "react";
-import { toast } from "react-hot-toast";
+import { toast } from "react-hot-toast/headless";
 import {
   defineMessage,
   FormattedMessage,

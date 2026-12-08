@@ -23,7 +23,7 @@ import {
   Tooltip,
 } from "@vector-im/compound-web";
 import { useState } from "react";
-import { toast } from "react-hot-toast";
+import { toast } from "react-hot-toast/headless";
 import { defineMessage, FormattedMessage, useIntl } from "react-intl";
 
 import {

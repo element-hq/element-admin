@@ -13,7 +13,7 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { SignOutIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { MenuItem, Separator } from "@vector-im/compound-web";
 import { useCallback, useRef, useState } from "react";
-import { toast } from "react-hot-toast";
+import { toast } from "react-hot-toast/headless";
 import { useIntl } from "react-intl";
 
 import { authMetadataQuery, revokeToken } from "@/api/auth";

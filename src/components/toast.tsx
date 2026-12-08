@@ -8,13 +8,27 @@ import {
   CloseIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { InlineSpinner } from "@vector-im/compound-web";
+import { useCallback } from "react";
 import {
-  Toaster as BaseToaster,
+  type DefaultToastOptions,
   resolveValue,
   type Toast as ToastContext,
-} from "react-hot-toast";
+  useToaster,
+} from "react-hot-toast/headless";
 
 import styles from "./toast.module.css";
+
+const TOAST_OPTIONS: DefaultToastOptions = {
+  success: {
+    icon: <CheckIcon />,
+  },
+  error: {
+    icon: <CloseIcon />,
+  },
+  loading: {
+    icon: <InlineSpinner />,
+  },
+};
 
 const Toast = ({ t }: { t: ToastContext }) => (
   <div
@@ -27,21 +41,55 @@ const Toast = ({ t }: { t: ToastContext }) => (
   </div>
 );
 
-export const Toaster = () => (
-  <BaseToaster
-    position="bottom-center"
-    toastOptions={{
-      success: {
-        icon: <CheckIcon />,
-      },
-      error: {
-        icon: <CloseIcon />,
-      },
-      loading: {
-        icon: <InlineSpinner />,
-      },
-    }}
-  >
-    {(t) => <Toast t={t} />}
-  </BaseToaster>
-);
+interface ToastWrapperProps {
+  t: ToastContext;
+  offset: number;
+  onHeightUpdate: (id: string, height: number) => void;
+}
+
+const ToastWrapper = ({ t, offset, onHeightUpdate }: ToastWrapperProps) => {
+  const { id } = t;
+  // Stacking offsets are computed from the heights reported here
+  const ref = useCallback(
+    (el: HTMLDivElement) => {
+      const observer = new ResizeObserver(() =>
+        onHeightUpdate(id, el.getBoundingClientRect().height),
+      );
+      observer.observe(el);
+      return () => observer.disconnect();
+    },
+    [id, onHeightUpdate],
+  );
+
+  return (
+    <div
+      ref={ref}
+      className={styles["wrapper"]}
+      data-active={t.visible || undefined}
+      style={{ transform: `translateY(${-offset}px)` }}
+    >
+      <Toast t={t} />
+    </div>
+  );
+};
+
+export const Toaster = () => {
+  const { toasts, handlers } = useToaster(TOAST_OPTIONS);
+
+  return (
+    <div
+      className={styles["toaster"]}
+      onMouseEnter={handlers.startPause}
+      onMouseLeave={handlers.endPause}
+    >
+      {toasts.map((t) => (
+        <ToastWrapper
+          key={t.id}
+          t={t}
+          offset={handlers.calculateOffset(t)}
+          onHeightUpdate={handlers.updateHeight}
+        />
+      ))}
+    </div>
+  );
+};

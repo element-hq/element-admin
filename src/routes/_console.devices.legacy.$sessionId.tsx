@@ -16,7 +16,7 @@ import {
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { Alert, Button, InlineSpinner, Tooltip } from "@vector-im/compound-web";
 import { useCallback, useState } from "react";
-import { toast } from "react-hot-toast";
+import { toast } from "react-hot-toast/headless";
 import { defineMessage, FormattedMessage, useIntl } from "react-intl";
 
 import { compatSessionQuery, finishCompatSession, userQuery } from "@/api/mas";
