@@ -264,8 +264,8 @@ importers:
         specifier: 0.0.0-next-20260930190945
         version: 0.0.0-next-20260930190945
       '@localazy/cli':
-        specifier: 2.0.12
-        version: 2.0.12
+        specifier: 2.0.13
+        version: 2.0.13
       '@msw/playwright':
         specifier: 0.7.0
         version: 0.7.0(msw@3.0.8(@types/node@26.6.11)(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(supports-color@10.2.2)
@@ -861,8 +861,8 @@ packages:
     peerDependencies:
       solid-js: ^1.8.8
 
-  '@localazy/cli@2.0.12':
-    resolution: {integrity: sha512-PwpPNZZBt5wQZ4g+v/q50w/p5QAazn0FSZajGqxob1/odgYAYAIP2WkzA4T5gNKEVEmq9fUKLyAPWQzJOwqKvg==}
+  '@localazy/cli@2.0.13':
+    resolution: {integrity: sha512-OgKT29QGG+DcL3i+pGgZczdZs9Yj65M4Xa9YU9pD0nHTRfUA37FI7w832hSCs7g47ytGOa2UiLhT+2S/OQzDqw==}
     engines: {node: '>=18.20.7', npm: '>=6.0.0'}
     hasBin: true
 
@@ -5133,7 +5133,7 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.17)
       solid-js: 1.9.17
 
-  '@localazy/cli@2.0.12':
+  '@localazy/cli@2.0.13':
     dependencies:
       '@sinonjs/text-encoding': 0.7.2
       ws: 8.18.0
