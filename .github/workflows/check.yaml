@@ -65,6 +65,24 @@ jobs:
             exit 1
           }
 
+  docker:
+    name: Docker image smoke test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --tag element-admin:smoke-test .
+
+      - name: Smoke test the image
+        run: ./scripts/smoke-test-image.sh element-admin:smoke-test
+
   playwright:
     name: E2E tests
     runs-on: ubuntu-24.04
