@@ -207,8 +207,12 @@ export const clientRegistration = (): RequestHandler =>
  * real MAS issues after its own login and consent pages. `state` and
  * `redirect_uri` are echoed from the request so the callback route's state
  * check passes.
+ *
+ * Page routes do not see the target of a fulfilled redirect, so `metaRefresh`
+ * answers with a page which navigates to `/callback` instead, for tests which
+ * route the app's documents.
  */
-export const authorize = (): RequestHandler =>
+export const authorize = ({ metaRefresh = false } = {}): RequestHandler =>
   http.get("*/authorize", ({ request }) => {
     const parameters = new URL(request.url).searchParams;
     const redirectUri = parameters.get("redirect_uri");
@@ -221,6 +225,12 @@ export const authorize = (): RequestHandler =>
     const location = new URL(redirectUri);
     location.searchParams.set("code", AUTHORIZATION_CODE);
     location.searchParams.set("state", state);
+
+    if (metaRefresh) {
+      return HttpResponse.html(
+        `<meta http-equiv="refresh" content="0;url=${location.toString()}">`,
+      );
+    }
 
     return new HttpResponse(null, {
       status: 302,
