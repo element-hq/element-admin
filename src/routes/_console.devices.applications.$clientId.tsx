@@ -23,6 +23,7 @@ import * as Navigation from "@/components/navigation";
 import * as messages from "@/messages";
 import { defaultUserDevicesSearch } from "@/ui/device-tabs";
 import { daysAgoIso } from "@/utils/device-activity";
+import { useFeatures } from "@/utils/features";
 import { ensureParametersAreUlids } from "@/utils/parameters";
 
 // The window the "recently" statistics below look back over.
@@ -165,6 +166,7 @@ function ClientDetailComponent() {
   const statistics = statisticsParameters(clientId, since);
 
   const intl = useIntl();
+  const { clientLogos } = useFeatures();
 
   return (
     <Navigation.Details aria-label={intl.formatMessage(detailsLabel)}>
@@ -178,7 +180,7 @@ function ClientDetailComponent() {
               name={
                 client.attributes.client_name ?? client.attributes.client_id
               }
-              src={client.attributes.logo_uri ?? undefined}
+              src={(clientLogos && client.attributes.logo_uri) || undefined}
               size="64px"
               type="square"
             />

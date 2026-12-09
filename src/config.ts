@@ -33,6 +33,7 @@ const AppConfigSchema = v.pipe(
     ),
     synapseApiRoot: OptionalUrlSchema,
     masApiRoot: OptionalUrlSchema,
+    lockedDown: v.optional(v.boolean(), false),
   }),
   v.check(
     (config) =>
@@ -48,6 +49,7 @@ const defaultConfig: AppConfig = {
   serverName: null,
   synapseApiRoot: null,
   masApiRoot: null,
+  lockedDown: false,
 };
 
 // Must be kept in sync with index.html and docker/replace-config.sh

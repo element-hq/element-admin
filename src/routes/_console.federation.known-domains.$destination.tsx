@@ -18,11 +18,15 @@ import * as Navigation from "@/components/navigation";
 import * as messages from "@/messages";
 import { computeHumanReadableDateTimeStringFromUtc } from "@/utils/datetime";
 import { getDestinationStatus, StatusBadge } from "@/ui/destination-status";
+import { useFeatures } from "@/utils/features";
 
 export const Route = createFileRoute(
   "/_console/federation/known-domains/$destination",
 )({
-  loader: async ({ context: { queryClient, synapseRoot }, params }) => {
+  loader: async ({
+    context: { queryClient, synapseRoot, features },
+    params,
+  }) => {
     await queryClient.query({
       ...federationDestinationQuery(synapseRoot, params.destination),
       staleTime: "static",
@@ -31,7 +35,9 @@ export const Route = createFileRoute(
     // Only prefetch a destination's own well-known once we know Synapse has
     // heard of it, so an arbitrary route param can't make the admin's browser
     // fetch an attacker-controlled host.
-    queryClient.query(serverSupportQuery(params.destination)).catch(noop);
+    if (features.serverSupportLookup) {
+      queryClient.query(serverSupportQuery(params.destination)).catch(noop);
+    }
   },
 
   component: RouteComponent,
@@ -161,7 +167,11 @@ function ContactValue({ value }: { value: string }) {
 }
 
 function ContactInfo({ destination }: { destination: string }) {
-  const { data: support } = useQuery(serverSupportQuery(destination));
+  const { serverSupportLookup } = useFeatures();
+  const { data: support } = useQuery({
+    ...serverSupportQuery(destination),
+    enabled: serverSupportLookup,
+  });
 
   if (!support) return null;
 

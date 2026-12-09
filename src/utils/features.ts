@@ -26,9 +26,18 @@ const masVersionIn = (range: string) => {
     masVersion !== null && satisfies(masVersion, parsed);
 };
 
+/**
+ * A feature which loads resources from arbitrary servers, so is unavailable
+ * when the deployment is locked down
+ */
+const unlessLockedDown = ({ config }: FeatureInputs): boolean =>
+  !config.lockedDown;
+
 const featureDefinitions = {
   personalTokens: masVersionIn(">=1.5.0"),
   devices: masVersionIn(">=1.20.0"),
+  clientLogos: unlessLockedDown,
+  serverSupportLookup: unlessLockedDown,
 } as const satisfies Record<string, (inputs: FeatureInputs) => boolean>;
 
 export type Features = Record<keyof typeof featureDefinitions, boolean>;
