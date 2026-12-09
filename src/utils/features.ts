@@ -3,73 +3,64 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
-import { type QueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
-import { coerce, parseRange, satisfies, type SemVerRange } from "verkit";
+import { useRouteContext } from "@tanstack/react-router";
+import { coerce, parseRange, satisfies, type SemVer } from "verkit";
 
-import { versionQuery } from "@/api/mas";
+import type { AppConfig } from "@/config";
 
-// The MAS release range in which each feature is available
-const range = (range: string): SemVerRange =>
-  parseRange(range, { includePrerelease: true });
-const masFeaturesRanges = {
-  personalTokens: range(">=1.5.0"),
-  devices: range(">=1.20.0"),
-} as const satisfies Record<string, SemVerRange>;
+/** What the availability of a feature can depend on */
+interface FeatureInputs {
+  config: AppConfig;
 
-type MasFeature = keyof typeof masFeaturesRanges;
+  /** The MAS version, or `null` if it could not be parsed */
+  masVersion: SemVer | null;
+}
 
-export type MasFeaturesStatus = Record<MasFeature, boolean>;
+/**
+ * A feature which is available when the MAS version is in the given range. It
+ * is unavailable when that version could not be parsed.
+ */
+const masVersionIn = (range: string) => {
+  const parsed = parseRange(range, { includePrerelease: true });
+  return ({ masVersion }: FeatureInputs): boolean =>
+    masVersion !== null && satisfies(masVersion, parsed);
+};
 
-const computeFeaturesStatus = (version: string): MasFeaturesStatus => {
-  const coerced = coerce(version);
+const featureDefinitions = {
+  personalTokens: masVersionIn(">=1.5.0"),
+  devices: masVersionIn(">=1.20.0"),
+} as const satisfies Record<string, (inputs: FeatureInputs) => boolean>;
 
-  // If we can't parse the version, conservatively assume no feature is available.
-  if (!coerced) {
-    return Object.fromEntries(
-      Object.keys(masFeaturesRanges).map((feature) => [feature, false]),
-    ) as MasFeaturesStatus;
-  }
+export type Features = Record<keyof typeof featureDefinitions, boolean>;
 
+/**
+ * Resolve which features are available. The `/_console` route calls this in
+ * its `beforeLoad` and puts the result in the route context, as `features`.
+ *
+ * @param inputs The runtime configuration, and the version MAS reports
+ * @returns A record indicating which features are available
+ */
+export const resolveFeatures = ({
+  config,
+  masVersion,
+}: {
+  config: AppConfig;
+  masVersion: string;
+}): Features => {
+  const inputs: FeatureInputs = { config, masVersion: coerce(masVersion) };
   return Object.fromEntries(
-    Object.entries(masFeaturesRanges).map(([feature, range]) => [
+    Object.entries(featureDefinitions).map(([feature, isAvailable]) => [
       feature,
-      satisfies(coerced, range),
+      isAvailable(inputs),
     ]),
-  ) as MasFeaturesStatus;
+  ) as Features;
 };
 
 /**
- * A hook to get the availability of all the features on the given server
+ * A hook to get which features are available, for components rendered within
+ * the console. Loaders read `features` from their route context.
  *
- * @param serverName The server name to which the query is sent
  * @returns A record indicating which features are available
  */
-export const useFeaturesStatus = (serverName: string): MasFeaturesStatus => {
-  const {
-    data: { version },
-  } = useSuspenseQuery(versionQuery(serverName));
-  const featuresStatus = useMemo(
-    () => computeFeaturesStatus(version),
-    [version],
-  );
-  return featuresStatus;
-};
-
-/**
- * Get the availability of all the features on the given server
- *
- * @param queryClient The Tanstack Query client to use
- * @param serverName The server name to which the query is sent
- * @returns A record indicating which features are available
- */
-export const getFeaturesStatus = async (
-  queryClient: QueryClient,
-  serverName: string,
-): Promise<MasFeaturesStatus> => {
-  const { version } = await queryClient.query({
-    ...versionQuery(serverName),
-    staleTime: "static",
-  });
-  return computeFeaturesStatus(version);
-};
+export const useFeatures = (): Features =>
+  useRouteContext({ from: "/_console", select: ({ features }) => features });

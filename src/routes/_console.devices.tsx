@@ -14,7 +14,6 @@ import * as Page from "@/components/page";
 import * as Placeholder from "@/components/placeholder";
 import { DeviceTabs } from "@/ui/device-tabs";
 import AppFooter from "@/ui/footer";
-import { getFeaturesStatus } from "@/utils/features";
 
 const titleMessage = defineMessage({
   id: "pages.devices.title",
@@ -85,12 +84,8 @@ export const Route = createFileRoute("/_console/devices")({
   // navigation entry is hidden on older servers, but this route is also
   // reachable by deep link, so guard it here rather than letting the list
   // queries fail with a raw API error.
-  beforeLoad: async ({ context: { queryClient, credentials } }) => {
-    const { devices } = await getFeaturesStatus(
-      queryClient,
-      credentials.serverName,
-    );
-    if (!devices) throw notFound();
+  beforeLoad: ({ context: { features } }) => {
+    if (!features.devices) throw notFound();
   },
   component: () => <Outlet />,
 });

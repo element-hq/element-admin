@@ -58,7 +58,7 @@ import * as messages from "@/messages";
 import AppFooter from "@/ui/footer";
 import { useImageBlob } from "@/utils/blob";
 import { computeHumanReadableDateTimeStringFromUtc } from "@/utils/datetime";
-import { getFeaturesStatus, useFeaturesStatus } from "@/utils/features";
+import { useFeatures } from "@/utils/features";
 import { useFilters } from "@/utils/filters";
 import { useCurrentChildRoutePath } from "@/utils/routes";
 
@@ -165,13 +165,9 @@ export const Route = createFileRoute("/_console/users")({
 
   // The active OAuth 2.0 client and legacy device filters only exist from MAS
   // 1.20, and older versions silently ignore them, so drop them from the URL.
-  beforeLoad: async ({ context: { queryClient, credentials }, search }) => {
+  beforeLoad: ({ context: { features }, search }) => {
     if (search.client === undefined && search.legacy === undefined) return;
-    const { devices } = await getFeaturesStatus(
-      queryClient,
-      credentials.serverName,
-    );
-    if (!devices) {
+    if (!features.devices) {
       throw redirect({
         to: ".",
         search: (previous) => ({
@@ -637,7 +633,7 @@ function RouteComponent() {
     [debouncedSearch],
   );
 
-  const { devices } = useFeaturesStatus(credentials.serverName);
+  const { devices } = useFeatures();
   const availableFilters = useMemo(
     () =>
       devices
