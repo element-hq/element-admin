@@ -5,6 +5,7 @@
 import { Avatar, Text } from "@vector-im/compound-web";
 
 import type { OAuth2Client } from "@/api/mas/api/types.gen";
+import { useFeatures } from "@/utils/features";
 
 interface ClientInfoProps {
   client: OAuth2Client;
@@ -18,12 +19,13 @@ export const ClientInfo: React.FC<ClientInfoProps> = ({
   size = "32px",
 }: ClientInfoProps) => {
   const name = client.client_name ?? client.client_id;
+  const { clientLogos } = useFeatures();
   return (
     <div className="flex items-center gap-3 min-w-0">
       <Avatar
         id={client.client_id}
         name={name}
-        src={client.logo_uri ?? undefined}
+        src={(clientLogos && client.logo_uri) || undefined}
         size={size}
         type="square"
         className="shrink-0"
