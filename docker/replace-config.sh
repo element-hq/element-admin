@@ -22,15 +22,8 @@ SYNAPSE_API_ROOT="${SYNAPSE_API_ROOT:-}"
 MAS_API_ROOT="${MAS_API_ROOT:-}"
 LOCKED_DOWN="${LOCKED_DOWN:-false}"
 
-# The app falls back to its defaults on an invalid configuration, which would
-# silently unlock it, so any other value stops the container.
-case "$LOCKED_DOWN" in
-    true | false) ;;
-    *)
-        echo "$0: LOCKED_DOWN must be 'true' or 'false', got '$LOCKED_DOWN'" >&2
-        exit 1
-        ;;
-esac
+# configure-csp.sh runs first and stops the container unless LOCKED_DOWN is
+# 'true' or 'false'.
 
 CONFIG=$(base64 -w 0 <<EOF
 {

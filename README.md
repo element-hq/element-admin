@@ -53,12 +53,16 @@ docker run -p 8080:8080 oci.element.io/element-admin:latest
 
 It can be configured using the following environment variables:
 
-| Variable           | Description                                                                                                                                                                                         |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SERVER_NAME`      | The name of the Matrix server to use. If not set, the user will be prompted to enter a server name.                                                                                                 |
-| `SYNAPSE_API_ROOT` | The URL of the Matrix Client-Server API of `SERVER_NAME`, like `https://matrix.example.com/`. If not set, it is looked up in the server's `/.well-known/matrix/client`. Requires `SERVER_NAME`.     |
-| `MAS_API_ROOT`     | The URL of the Matrix Authentication Service of `SERVER_NAME`, like `https://auth.example.com/`. If not set, it is derived from the authentication metadata Synapse serves. Requires `SERVER_NAME`. |
-| `LOCKED_DOWN`      | Set to `true` to stop the app from loading resources from arbitrary servers. This turns off application logos and the contact details of federated servers. Defaults to `false`.                    |
+| Variable           | Description                                                                                                                                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SERVER_NAME`      | The name of the Matrix server to use. If not set, the user will be prompted to enter a server name.                                                                                                                                                                                        |
+| `SYNAPSE_API_ROOT` | The URL of the Matrix Client-Server API of `SERVER_NAME`, like `https://matrix.example.com/`. If not set, it is looked up in the server's `/.well-known/matrix/client`. Requires `SERVER_NAME`.                                                                                            |
+| `MAS_API_ROOT`     | The URL of the Matrix Authentication Service of `SERVER_NAME`, like `https://auth.example.com/`. If not set, it is derived from the authentication metadata Synapse serves. Requires `SERVER_NAME`.                                                                                        |
+| `LOCKED_DOWN`      | Set to `true` to stop the app from loading resources from arbitrary servers. This turns off application logos and the contact details of federated servers, and restricts the Content-Security-Policy. Requires `SERVER_NAME`, `SYNAPSE_API_ROOT` and `MAS_API_ROOT`. Defaults to `false`. |
+
+When locked down, the Content-Security-Policy only lets the app connect to the origins of `SYNAPSE_API_ROOT` and `MAS_API_ROOT`, and to GitHub and docs.element.io to check for the latest ESS release.
+The OAuth 2.0 endpoints in the authentication metadata MAS serves must be on the `MAS_API_ROOT` origin, or the browser blocks them.
+The container does not start if a required variable is missing, or if an API root is not a plain `http://` or `https://` URL.
 
 A local Docker image can be built from the source code using the following command:
 
