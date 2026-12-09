@@ -120,16 +120,14 @@ test.describe("plainMas deployment", () => {
     ).toBeHidden();
   });
 
-  test("still serves /personal-tokens, which is only nav-gated", async ({
-    page,
-  }) => {
+  test("answers /personal-tokens with Not Found", async ({ page }) => {
     await loginAs(page);
     await page.goto("/personal-tokens");
 
+    await expect(page.getByText("Not Found", { exact: true })).toBeVisible();
     await expect(
       page.getByRole("heading", heading("Personal tokens")),
-    ).toBeVisible();
-    await expect(navEntry(page, "Personal tokens")).toBeHidden();
+    ).toBeHidden();
   });
 
   test("shows the non-Pro fallback on /federation/allowed-domains", async ({

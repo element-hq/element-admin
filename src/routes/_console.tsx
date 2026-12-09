@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
 import {
+  noop,
   useMutation,
   useQuery,
   useQueryClient,
@@ -18,6 +19,7 @@ import { useIntl } from "react-intl";
 
 import { authMetadataQuery, revokeToken } from "@/api/auth";
 import { essVersionQuery, useEssVariant } from "@/api/ess";
+import { versionQuery } from "@/api/mas";
 import { mediaThumbnailQuery, profileQuery, whoamiQuery } from "@/api/matrix";
 import { resolveApiRoots } from "@/api/roots";
 import { CopyToClipboard } from "@/components/copy";
@@ -30,7 +32,7 @@ import { useAuthStore } from "@/stores/auth";
 import AppNavigation from "@/ui/navigation";
 import { useImageBlob } from "@/utils/blob";
 import type { WithBreadcrumbEntry } from "@/utils/breadcrumbs";
-import { getFeaturesStatus, useFeaturesStatus } from "@/utils/features";
+import { resolveFeatures } from "@/utils/features";
 
 interface TokenViewProps {
   token: string;
@@ -70,17 +72,33 @@ export const Route = createFileRoute("/_console")({
       ));
     await state.setApiRoots(apiRoots);
 
+    // Start what the loader needs so that it does not wait on the version
+    // below. Errors are left for the loader to surface.
+    context.queryClient
+      .query({ ...whoamiQuery(apiRoots.synapseRoot), staleTime: "static" })
+      .catch(noop);
+    context.queryClient
+      .query({ ...essVersionQuery(apiRoots.synapseRoot), staleTime: "static" })
+      .catch(noop);
+
+    // MAS queries need the API roots stored above.
+    const masVersion = await context.queryClient.query({
+      ...versionQuery(credentials.serverName),
+      staleTime: "static",
+    });
+    const features = resolveFeatures({
+      config: context.config,
+      masVersion: masVersion?.version ?? null,
+    });
+
     return {
       credentials,
       synapseRoot: apiRoots.synapseRoot,
+      features,
     };
   },
 
   loader: async ({ context: { credentials, synapseRoot, queryClient } }) => {
-    const masFeaturesPromise = getFeaturesStatus(
-      queryClient,
-      credentials.serverName,
-    );
     const essVersionPromise = queryClient.query({
       ...essVersionQuery(synapseRoot),
       staleTime: "static",
@@ -93,7 +111,7 @@ export const Route = createFileRoute("/_console")({
       ...profileQuery(synapseRoot, whoami.user_id),
       staleTime: "static",
     });
-    await Promise.all([essVersionPromise, masFeaturesPromise]);
+    await essVersionPromise;
 
     return {
       breadcrumb: {
@@ -119,7 +137,6 @@ function RouteComponent() {
 
   const avatarUrl = useImageBlob(avatar);
 
-  const features = useFeaturesStatus(credentials.serverName);
   const variant = useEssVariant(synapseRoot);
 
   // An easter egg to trigger toasts and error boundaries
@@ -185,7 +202,7 @@ function RouteComponent() {
       </Header.Root>
 
       <Navigation.Root>
-        <AppNavigation features={features} />
+        <AppNavigation />
         <Outlet />
       </Navigation.Root>
     </Layout>
