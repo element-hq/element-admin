@@ -54,6 +54,39 @@ test.describe("authentication", () => {
     await expect(serverName).not.toBeEditable();
   });
 
+  test("signs in without fetching the well-known when the API roots are configured", async ({
+    page,
+  }) => {
+    const synapseApiRoot = "https://synapse.internal.example.com/";
+    const masApiRoot = "https://mas.internal.example.com/";
+    await injectConfig(page, {
+      serverName: SERVER_NAME,
+      synapseApiRoot,
+      masApiRoot,
+    });
+
+    const requested: URL[] = [];
+    page.on("request", (request) => requested.push(new URL(request.url())));
+
+    await page.goto("/login");
+    await page.getByRole("button", { name: "Get started" }).click();
+    await expect(page.getByRole("heading", heading("Dashboard"))).toBeVisible();
+
+    const urls = requested.map((url) => url.href);
+    expect(urls).toContain(`${synapseApiRoot}_matrix/client/v1/auth_metadata`);
+    expect(urls).toContain(`${synapseApiRoot}_matrix/client/v3/account/whoami`);
+    expect(
+      requested.filter((url) => url.pathname === "/.well-known/matrix/client"),
+    ).toEqual([]);
+
+    const adminApiOrigins = new Set(
+      requested
+        .filter((url) => url.pathname.startsWith("/api/admin/"))
+        .map((url) => url.origin),
+    );
+    expect([...adminApiOrigins]).toEqual([new URL(masApiRoot).origin]);
+  });
+
   test("signing out revokes the refresh token", async ({ page, network }) => {
     let revoked: URLSearchParams | undefined;
     network.use(

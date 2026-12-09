@@ -14,7 +14,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 import { authMetadataQuery, revokeToken, tokenRequest } from "@/api/auth";
-import { wellKnownQuery } from "@/api/matrix";
+import type { ApiRoots } from "@/api/roots";
 import { NotLoggedInError, OAuthError, UnauthorizedError } from "@/errors";
 import { queryClient, reset } from "@/query";
 import { randomString } from "@/utils/random";
@@ -77,12 +77,21 @@ interface DynamicCredential {
   refreshToken: string;
   expiresAt: number;
   static: false;
+
+  /** Unset until `_console`'s `beforeLoad` resolves them */
+  apiRoots?: ApiRoots;
 }
 
 interface StaticCredential {
   serverName: string;
   accessToken: string;
   static: true;
+
+  /** Unset until `_console`'s `beforeLoad` resolves them */
+  apiRoots?: ApiRoots;
+
+  /** Roots that came with the credential, which `_console` uses as they are */
+  givenApiRoots?: ApiRoots;
 }
 
 interface AuthStoreState {
@@ -106,7 +115,16 @@ interface AuthStoreActions {
     codeChallenge: string;
   }>;
 
-  useStaticCredential(serverName: string, accessToken: string): Promise<void>;
+  /**
+   * Signs in with a fixed access token
+   *
+   * @param givenApiRoots The roots of the server, which `_console` resolves when omitted
+   */
+  useStaticCredential(
+    serverName: string,
+    accessToken: string,
+    givenApiRoots?: ApiRoots,
+  ): Promise<void>;
 
   saveCredentials(
     serverName: string,
@@ -114,7 +132,11 @@ interface AuthStoreActions {
     accessToken: string,
     refreshToken: string,
     expiresIn: number,
+    apiRoots: ApiRoots | undefined,
   ): Promise<void>;
+
+  /** Replaces the API roots of the current credentials */
+  setApiRoots(apiRoots: ApiRoots): Promise<void>;
 
   /**
    * Returns the access token for the current session, or null if the
@@ -143,14 +165,26 @@ const isExpired = (credentials: DynamicCredential): boolean => {
 
 type AuthStore = AuthStoreState & AuthStoreActions;
 
-const revokeSession = async (credentials: DynamicCredential): Promise<void> => {
-  const wellKnown = await queryClient.query({
-    ...wellKnownQuery(credentials.serverName),
-    staleTime: "static",
-  });
+/**
+ * The API roots of the given credentials
+ *
+ * @throws If `_console`'s `beforeLoad` has not resolved them yet
+ */
+const requireApiRoots = (
+  credentials: DynamicCredential | StaticCredential,
+): ApiRoots => {
+  if (!credentials.apiRoots) {
+    throw new Error("The API roots of the session are not resolved yet");
+  }
+  return credentials.apiRoots;
+};
 
+/** Revokes the refresh token of the given session */
+export const revokeSession = async (
+  credentials: DynamicCredential,
+): Promise<void> => {
   const { revocation_endpoint } = await queryClient.query({
-    ...authMetadataQuery(wellKnown["m.homeserver"].base_url),
+    ...authMetadataQuery(requireApiRoots(credentials).synapseRoot),
     staleTime: "static",
   });
 
@@ -229,15 +263,10 @@ export const useAuthStore = create<AuthStore>()(
 
           signal.throwIfAborted();
 
-          const wellKnown = await queryClient.query({
-            ...wellKnownQuery(current.credentials.serverName),
-            staleTime: "static",
-          });
-
-          signal.throwIfAborted();
-
           const { token_endpoint } = await queryClient.query({
-            ...authMetadataQuery(wellKnown["m.homeserver"].base_url),
+            ...authMetadataQuery(
+              requireApiRoots(current.credentials).synapseRoot,
+            ),
             staleTime: "static",
           });
 
@@ -293,6 +322,7 @@ export const useAuthStore = create<AuthStore>()(
                 response.access_token,
                 response.refresh_token,
                 response.expires_in,
+                current.credentials.apiRoots,
               );
 
               return response.access_token;
@@ -300,12 +330,13 @@ export const useAuthStore = create<AuthStore>()(
           );
         },
 
-        async useStaticCredential(rawServerName, accessToken) {
+        async useStaticCredential(rawServerName, accessToken, givenApiRoots) {
           const serverName = normalizeServerName(rawServerName);
           const credentials = {
             serverName,
             accessToken,
             static: true,
+            ...(givenApiRoots && { givenApiRoots }),
           } satisfies StaticCredential;
           await set({
             authorizationSession: null,
@@ -320,6 +351,7 @@ export const useAuthStore = create<AuthStore>()(
           accessToken,
           refreshToken,
           expiresIn,
+          apiRoots,
         ) {
           const serverName = normalizeServerName(rawServerName);
           const expiresAt = Date.now() + expiresIn * 1000;
@@ -330,12 +362,26 @@ export const useAuthStore = create<AuthStore>()(
             refreshToken,
             expiresAt,
             static: false,
+            apiRoots,
           } satisfies DynamicCredential;
           await set({
             authorizationSession: null,
             credentials,
             sessionExpired: false,
           });
+        },
+
+        async setApiRoots(apiRoots) {
+          const { credentials } = get();
+          if (
+            !credentials ||
+            (credentials.apiRoots?.synapseRoot === apiRoots.synapseRoot &&
+              credentials.apiRoots.masRoot === apiRoots.masRoot)
+          ) {
+            return;
+          }
+
+          await set({ credentials: { ...credentials, apiRoots } });
         },
 
         async clear() {
@@ -378,6 +424,20 @@ export const useAuthStore = create<AuthStore>()(
 export const accessToken = (queryClient: QueryClient, signal?: AbortSignal) =>
   useAuthStore.getState().accessToken(queryClient, signal);
 
+/**
+ * The API roots of the current session
+ *
+ * @param serverName The server the API calls are for
+ * @throws NotLoggedInError if there is no session on that server
+ */
+export const apiRoots = (serverName: string): ApiRoots => {
+  const { credentials } = useAuthStore.getState();
+  if (credentials?.serverName !== normalizeServerName(serverName)) {
+    throw new NotLoggedInError();
+  }
+  return requireApiRoots(credentials);
+};
+
 const onUnauthorized = (
   event: QueryCacheNotifyEvent | MutationCacheNotifyEvent,
 ) => {
@@ -399,8 +459,11 @@ queryClient.getMutationCache().subscribe(onUnauthorized);
 (globalThis as Record<string, unknown>)["__useStaticCredentials"] = (
   serverName: string,
   accessToken: string,
+  apiRoots?: ApiRoots,
 ) => {
-  useAuthStore.getState().useStaticCredential(serverName, accessToken);
+  useAuthStore
+    .getState()
+    .useStaticCredential(serverName, accessToken, apiRoots);
 };
 
 (globalThis as Record<string, unknown>)["__clearCredentials"] = () => {

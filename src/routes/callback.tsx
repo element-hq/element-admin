@@ -7,7 +7,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import * as v from "valibot";
 
 import { authMetadataQuery, tokenRequest } from "@/api/auth";
-import { wellKnownQuery } from "@/api/matrix";
+import { resolveApiRoots } from "@/api/roots";
 import { REDIRECT_URI } from "@/constants";
 import { AuthorizationDeniedError, AuthorizationError } from "@/errors";
 import { useAuthStore } from "@/stores/auth";
@@ -58,14 +58,14 @@ export const Route = createFileRoute("/callback")({
 
     const code = search.code;
 
-    const wellKnown = await context.queryClient.query({
-      ...wellKnownQuery(session.serverName),
-      staleTime: "static",
-    });
-    const synapseRoot = wellKnown["m.homeserver"].base_url;
+    const apiRoots = await resolveApiRoots(
+      context.queryClient,
+      context.config,
+      session.serverName,
+    );
 
     const authMetadata = await context.queryClient.query({
-      ...authMetadataQuery(synapseRoot),
+      ...authMetadataQuery(apiRoots.synapseRoot),
       staleTime: "static",
     });
 
@@ -83,6 +83,7 @@ export const Route = createFileRoute("/callback")({
       tokenResponse.access_token,
       tokenResponse.refresh_token,
       tokenResponse.expires_in,
+      apiRoots,
     );
 
     throw redirect({ to: session.redirect ?? "/" });
