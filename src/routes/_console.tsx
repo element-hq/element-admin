@@ -18,12 +18,8 @@ import { useIntl } from "react-intl";
 
 import { authMetadataQuery, revokeToken } from "@/api/auth";
 import { essVersionQuery, useEssVariant } from "@/api/ess";
-import {
-  mediaThumbnailQuery,
-  profileQuery,
-  wellKnownQuery,
-  whoamiQuery,
-} from "@/api/matrix";
+import { mediaThumbnailQuery, profileQuery, whoamiQuery } from "@/api/matrix";
+import { resolveApiRoots } from "@/api/roots";
 import { CopyToClipboard } from "@/components/copy";
 import * as Header from "@/components/header";
 import { Layout } from "@/components/layout";
@@ -62,14 +58,21 @@ export const Route = createFileRoute("/_console")({
     }
 
     const { credentials } = state;
-    const wellKnown = await context.queryClient.query({
-      ...wellKnownQuery(credentials.serverName),
-      staleTime: "static",
-    });
+
+    // Resolved on every load, so the stored roots follow the configuration,
+    // the well-known document and the auth metadata.
+    const apiRoots =
+      (credentials.static && credentials.givenApiRoots) ||
+      (await resolveApiRoots(
+        context.queryClient,
+        context.config,
+        credentials.serverName,
+      ));
+    await state.setApiRoots(apiRoots);
 
     return {
       credentials,
-      synapseRoot: wellKnown["m.homeserver"].base_url,
+      synapseRoot: apiRoots.synapseRoot,
     };
   },
 
@@ -104,8 +107,6 @@ export const Route = createFileRoute("/_console")({
 
 function RouteComponent() {
   const { credentials, synapseRoot } = Route.useRouteContext();
-  // Keep the well-known observed so it never gets garbage-collected
-  useQuery(wellKnownQuery(credentials.serverName));
   const { data: whoami } = useSuspenseQuery(whoamiQuery(synapseRoot));
 
   const { data: profile } = useSuspenseQuery(

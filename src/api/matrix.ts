@@ -8,6 +8,7 @@ import { queryOptions, skipToken } from "@tanstack/react-query";
 import { notFound } from "@tanstack/react-router";
 import * as v from "valibot";
 
+import { isConfiguredServer, type AppConfig } from "@/config";
 import { MatrixStandardError, UnauthorizedError } from "@/errors";
 import { accessToken } from "@/stores/auth";
 import { ensureResponseOk } from "@/utils/fetch";
@@ -80,10 +81,26 @@ const WellKnownResponse = v.object({
   }),
 });
 
-export const wellKnownQuery = (serverName: string) =>
-  queryOptions({
-    queryKey: ["wellKnownDiscovery", serverName],
-    queryFn: async ({ signal }) => {
+/**
+ * The Client-Server API root of a server: the configured one if there is one
+ * for this server, else the one its well-known document advertises.
+ *
+ * @param config The runtime configuration
+ * @param serverName The server name to find the root of
+ */
+export const synapseRootQuery = (config: AppConfig, serverName: string) => {
+  const synapseApiRoot = isConfiguredServer(config, serverName)
+    ? config.synapseApiRoot
+    : null;
+  return queryOptions({
+    // The cache is persisted, so the key includes the configured root: an
+    // entry from another configuration must not be served.
+    queryKey: ["synapseRoot", serverName, synapseApiRoot],
+    queryFn: async ({ signal }): Promise<string> => {
+      if (synapseApiRoot !== null) {
+        return synapseApiRoot;
+      }
+
       const wellKnown = new URL(
         "/.well-known/matrix/client",
         `https://${serverName}/`,
@@ -94,9 +111,10 @@ export const wellKnownQuery = (serverName: string) =>
 
       const wkData = v.parse(WellKnownResponse, await wkResponse.json());
 
-      return wkData;
+      return wkData["m.homeserver"].base_url;
     },
   });
+};
 
 const WhoamiResponse = v.object({
   user_id: v.string(),

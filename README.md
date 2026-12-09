@@ -53,9 +53,11 @@ docker run -p 8080:8080 oci.element.io/element-admin:latest
 
 It can be configured using the following environment variables:
 
-| Variable      | Description                                                                                         |
-| ------------- | --------------------------------------------------------------------------------------------------- |
-| `SERVER_NAME` | The name of the Matrix server to use. If not set, the user will be prompted to enter a server name. |
+| Variable           | Description                                                                                                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SERVER_NAME`      | The name of the Matrix server to use. If not set, the user will be prompted to enter a server name.                                                                                                 |
+| `SYNAPSE_API_ROOT` | The URL of the Matrix Client-Server API of `SERVER_NAME`, like `https://matrix.example.com/`. If not set, it is looked up in the server's `/.well-known/matrix/client`. Requires `SERVER_NAME`.     |
+| `MAS_API_ROOT`     | The URL of the Matrix Authentication Service of `SERVER_NAME`, like `https://auth.example.com/`. If not set, it is derived from the authentication metadata Synapse serves. Requires `SERVER_NAME`. |
 
 A local Docker image can be built from the source code using the following command:
 

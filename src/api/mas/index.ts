@@ -10,11 +10,9 @@ import {
 } from "@tanstack/react-query";
 import { notFound } from "@tanstack/react-router";
 
-import { authMetadataQuery } from "@/api/auth";
-import { wellKnownQuery } from "@/api/matrix";
 import { PAGE_SIZE } from "@/constants";
 import { HttpStatusError, MasApiError, UnauthorizedError } from "@/errors";
-import { accessToken } from "@/stores/auth";
+import { accessToken, apiRoots } from "@/stores/auth";
 import { fetch } from "@/utils/fetch";
 
 import * as api from "./api";
@@ -118,32 +116,10 @@ const masBaseOptions = async (
   signal?: AbortSignal;
 }> => {
   const token = await accessToken(client, signal);
-  const wellKnown = await client.query({
-    ...wellKnownQuery(serverName),
-    staleTime: "static",
-  });
-
-  const authMetadata = await client.query({
-    ...authMetadataQuery(wellKnown["m.homeserver"].base_url),
-    staleTime: "static",
-  });
-
-  // There is an edge-case where the issuer is not the same as where MAS is deployed.
-  // In this case, we rely on the GraphQL endpoint to determine the MAS API
-  // root. Ideally MAS would tell us in the metadata the exact base.
-  let baseUrl = authMetadata.issuer.replace(/\/$/, "");
-  if (
-    authMetadata["org.matrix.matrix-authentication-service.graphql_endpoint"]
-  ) {
-    baseUrl = authMetadata[
-      "org.matrix.matrix-authentication-service.graphql_endpoint"
-    ].replace(/\/graphql$/, "");
-  }
-
   return {
     client: masClient,
     auth: token,
-    baseUrl,
+    baseUrl: apiRoots(serverName).masRoot,
     throwOnError: false,
     ...(signal && { signal }),
   };

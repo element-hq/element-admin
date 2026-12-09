@@ -12,7 +12,7 @@ import { defineMessage, FormattedMessage, useIntl } from "react-intl";
 import * as v from "valibot";
 
 import { authMetadataQuery, clientRegistration } from "@/api/auth";
-import { wellKnownQuery } from "@/api/matrix";
+import { synapseRootQuery } from "@/api/matrix";
 import { CLIENT_METADATA, REDIRECT_URI } from "@/constants";
 import { useAuthStore } from "@/stores/auth";
 import { retryWhileTransient } from "@/utils/retry";
@@ -58,17 +58,16 @@ function RouteComponent() {
     (store) => store.startAuthorizationSession,
   );
 
-  // Step 1: discovery the server root using the well-known document
+  // Step 1: find the Synapse root of the server
   const {
-    data: wellKnown,
+    data: synapseRoot,
     isFetching: isWellKnownFetching,
     failureReason: wellKnownFailure,
   } = useQuery({
-    ...wellKnownQuery(debouncedServerName),
+    ...synapseRootQuery(config, debouncedServerName),
     ...retryWhileTransient,
     enabled: !!debouncedServerName.trim(),
   });
-  const synapseRoot = wellKnown?.["m.homeserver"].base_url;
 
   // Step 2: discover the auth metadata
   const {

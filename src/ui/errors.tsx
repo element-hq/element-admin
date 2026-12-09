@@ -3,11 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
-import {
-  useMutation,
-  useQueryClient,
-  useQueryErrorResetBoundary,
-} from "@tanstack/react-query";
+import { useMutation, useQueryErrorResetBoundary } from "@tanstack/react-query";
 import {
   useCanGoBack,
   useNavigate,
@@ -23,12 +19,10 @@ import { Button, InlineSpinner, Text } from "@vector-im/compound-web";
 import { useCallback } from "react";
 import { FormattedMessage } from "react-intl";
 
-import { authMetadataQuery, revokeToken } from "@/api/auth";
-import { wellKnownQuery } from "@/api/matrix";
 import { ButtonLink } from "@/components/link";
 import { LocalizedError } from "@/errors";
 import * as messages from "@/messages";
-import { useAuthStore } from "@/stores/auth";
+import { revokeSession, useAuthStore } from "@/stores/auth";
 
 import styles from "./errors.module.css";
 
@@ -101,7 +95,6 @@ function GenericError({ error, reset }: ErrorComponentProps) {
   const queryReset = useQueryErrorResetBoundary();
   const router = useRouter();
   const canGoBack = useCanGoBack();
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const { credentials, clear } = useAuthStore();
@@ -117,23 +110,7 @@ function GenericError({ error, reset }: ErrorComponentProps) {
         throw new Error("Cannot sign out of a static credential");
       }
 
-      const wellKnown = await queryClient.query({
-        ...wellKnownQuery(credentials.serverName),
-        staleTime: "static",
-      });
-      const synapseRoot = wellKnown["m.homeserver"].base_url;
-
-      const { revocation_endpoint } = await queryClient.query({
-        ...authMetadataQuery(synapseRoot),
-        staleTime: "static",
-      });
-
-      await revokeToken(
-        revocation_endpoint,
-        credentials.refreshToken,
-        credentials.clientId,
-        "refresh_token",
-      );
+      await revokeSession(credentials);
     },
 
     onSettled: async () => {

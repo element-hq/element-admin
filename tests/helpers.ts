@@ -42,26 +42,24 @@ export const ALLOWLIST_SUBTITLE =
 
 /**
  * Injects a runtime configuration in every document the app serves, as
- * `docker/replace-config.sh` does. Page routes run before the context routes
- * MSW installs, so everything else falls through to it.
+ * `docker/replace-config.sh` does. Playwright does not route the target of a
+ * redirect, such as `/callback` after `/authorize`, so this sets the attribute
+ * from an init script once parsing finishes, before the app's module scripts
+ * run.
  */
 export const injectConfig = async (
   page: Page,
   config: Record<string, unknown>,
 ): Promise<void> => {
-  await page.route("**/*", async (route) => {
-    if (route.request().resourceType() !== "document") {
-      await route.fallback();
-      return;
-    }
-    const response = await route.fetch();
-    const html = await response.text();
-    await route.fulfill({
-      response,
-      body: html.replace(
-        "APP_CONFIG_PLACEHOLDER",
-        btoa(JSON.stringify(config)),
-      ),
-    });
-  });
+  await page.addInitScript(
+    (encoded) => {
+      document.addEventListener("readystatechange", () => {
+        const app = document.querySelector<HTMLElement>("#app");
+        if (document.readyState === "interactive" && app) {
+          app.dataset["config"] = encoded;
+        }
+      });
+    },
+    btoa(JSON.stringify(config)),
+  );
 };

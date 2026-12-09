@@ -5,24 +5,49 @@
 
 import * as v from "valibot";
 
+// An optional URL, where an empty string means it is not set
+const OptionalUrlSchema = v.pipe(
+  v.optional(v.string(), ""),
+  v.trim(),
+  v.union([
+    v.pipe(
+      v.literal(""),
+      v.transform(() => null),
+    ),
+    v.pipe(v.string(), v.url()),
+  ]),
+);
+
 /**
  * The runtime-defineable configuration
  *
  * This is stored as a base64'd JSON object in the `data-config` attribute of
  * the `#app` element, which `docker/replace-config.sh` sets at container start.
  */
-const AppConfigSchema = v.object({
-  serverName: v.pipe(
-    v.optional(v.string(), ""),
-    v.trim(),
-    v.transform((s) => (s === "" ? null : s)),
+const AppConfigSchema = v.pipe(
+  v.object({
+    serverName: v.pipe(
+      v.optional(v.string(), ""),
+      v.trim(),
+      v.transform((s) => (s === "" ? null : s)),
+    ),
+    synapseApiRoot: OptionalUrlSchema,
+    masApiRoot: OptionalUrlSchema,
+  }),
+  v.check(
+    (config) =>
+      config.serverName !== null ||
+      (config.synapseApiRoot === null && config.masApiRoot === null),
+    "The API roots need a server name",
   ),
-});
+);
 
 export type AppConfig = v.InferOutput<typeof AppConfigSchema>;
 
 const defaultConfig: AppConfig = {
   serverName: null,
+  synapseApiRoot: null,
+  masApiRoot: null,
 };
 
 // Must be kept in sync with index.html and docker/replace-config.sh
@@ -71,3 +96,16 @@ export const parseConfig = (dataset: DOMStringMap): AppConfig => {
   );
   return defaultConfig;
 };
+
+/**
+ * Whether the given server is the configured one. The configured API roots
+ * only apply to that server.
+ *
+ * @param config The runtime configuration
+ * @param serverName The server name the API calls are for
+ */
+export const isConfiguredServer = (
+  config: AppConfig,
+  serverName: string,
+): boolean =>
+  config.serverName?.toLocaleLowerCase() === serverName.toLocaleLowerCase();

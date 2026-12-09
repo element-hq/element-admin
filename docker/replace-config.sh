@@ -18,10 +18,14 @@ set -eux
 SOURCE=/dist/index.html
 DEST=/tmp/index.runtime.html
 SERVER_NAME="${SERVER_NAME:-}"
+SYNAPSE_API_ROOT="${SYNAPSE_API_ROOT:-}"
+MAS_API_ROOT="${MAS_API_ROOT:-}"
 
 CONFIG=$(base64 -w 0 <<EOF
 {
-  "serverName": "$SERVER_NAME"
+  "serverName": "$SERVER_NAME",
+  "synapseApiRoot": "$SYNAPSE_API_ROOT",
+  "masApiRoot": "$MAS_API_ROOT"
 }
 EOF
 )
