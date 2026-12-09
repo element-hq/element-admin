@@ -18,9 +18,9 @@ import {
 import { FormattedMessage } from "react-intl";
 
 import * as Navigation from "@/components/navigation";
-import type { MasFeaturesStatus } from "@/utils/features";
+import type { Features } from "@/utils/features";
 
-const AppNavigation = ({ features }: { features: MasFeaturesStatus }) => (
+const AppNavigation = ({ features }: { features: Features }) => (
   <Navigation.Sidebar>
     <Navigation.NavLink Icon={HomeIcon} to="/">
       <FormattedMessage
