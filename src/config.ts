@@ -33,6 +33,7 @@ const AppConfigSchema = v.pipe(
     ),
     synapseApiRoot: OptionalUrlSchema,
     masApiRoot: OptionalUrlSchema,
+    lockedDown: v.optional(v.boolean(), false),
   }),
   v.forward(
     v.partialCheck(

@@ -8,6 +8,7 @@ import type { OAuth2Client } from "@/api/mas/api/types.gen";
 
 interface ClientInfoProps {
   client: OAuth2Client;
+  logoUri?: string | null;
   size?: "32px" | "64px";
 }
 
@@ -15,6 +16,7 @@ interface ClientInfoProps {
 // "application"), suitable for table rows and detail headers.
 export const ClientInfo: React.FC<ClientInfoProps> = ({
   client,
+  logoUri,
   size = "32px",
 }: ClientInfoProps) => {
   const name = client.client_name ?? client.client_id;
@@ -23,7 +25,7 @@ export const ClientInfo: React.FC<ClientInfoProps> = ({
       <Avatar
         id={client.client_id}
         name={name}
-        src={client.logo_uri ?? undefined}
+        src={logoUri ?? undefined}
         size={size}
         type="square"
         className="shrink-0"

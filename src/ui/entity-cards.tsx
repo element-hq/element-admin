@@ -10,6 +10,7 @@ import { ClientInfo } from "@/components/client-info";
 import { EntityCard, EntityCardSkeleton } from "@/components/entity-card";
 import * as Placeholder from "@/components/placeholder";
 import { UserInfo } from "@/components/room-info";
+import { useFeatures } from "@/utils/features";
 
 interface UserCardProps {
   serverName: string;
@@ -87,6 +88,7 @@ const ClientCardInner: React.FC<ClientCardProps> = ({
   const {
     data: { data: client },
   } = useSuspenseQuery(oauth2ClientQuery(serverName, clientId));
+  const { clientLogos } = useFeatures();
 
   return (
     <EntityCard
@@ -95,7 +97,10 @@ const ClientCardInner: React.FC<ClientCardProps> = ({
       search={{ hasActiveSessions: true }}
       resetScroll={false}
     >
-      <ClientInfo client={client.attributes} />
+      <ClientInfo
+        client={client.attributes}
+        logoUri={clientLogos ? client.attributes.logo_uri : null}
+      />
     </EntityCard>
   );
 };
