@@ -233,8 +233,8 @@ importers:
         specifier: 2.0.2
         version: 2.0.2(@types/react@19.3.3)(use-sync-external-store@1.7.0(react@19.3.1))
       valibot:
-        specifier: 1.5.0
-        version: 1.5.0(typescript@7.0.2)
+        specifier: 1.6.0
+        version: 1.6.0(typescript@7.0.2)
       vaul:
         specifier: 1.1.2
         version: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4441,8 +4441,8 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  valibot@1.5.0:
-    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -8128,7 +8128,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  valibot@1.5.0(typescript@7.0.2):
+  valibot@1.6.0(typescript@7.0.2):
     optionalDependencies:
       typescript: 7.0.2
 
