@@ -80,7 +80,7 @@
   "common.loading": [
     {
       "type": 0,
-      "value": "Wird geladen …"
+      "value": "Wird geladen …"
     }
   ],
   "errors.authorization_denied": [
@@ -138,7 +138,7 @@
     },
     {
       "type": 0,
-      "value": " fehlgeschlagen mit Statuscode "
+      "value": " mit Statuscode "
     },
     {
       "type": 1,
@@ -151,6 +151,10 @@
     {
       "type": 1,
       "value": "statusText"
+    },
+    {
+      "type": 0,
+      "value": " fehlgeschlagen"
     }
   ],
   "errors.mas_api": [
@@ -196,7 +200,7 @@
   "errors.oauth": [
     {
       "type": 0,
-      "value": "The homeserver's authentication service returned an error: "
+      "value": "Der Authentifizierungsdienst des Homeservers hat einen Fehler zurückgegeben: "
     },
     {
       "type": 1,
@@ -206,7 +210,7 @@
   "errors.unauthorized": [
     {
       "type": 0,
-      "value": "Your session is no longer valid"
+      "value": "Deine Sitzung ist nicht mehr gültig"
     }
   ],
   "footer.copyright_notice": [
@@ -247,7 +251,7 @@
   "header.user_menu.title": [
     {
       "type": 0,
-      "value": "Konto-Menü"
+      "value": "Kontomenü"
     }
   ],
   "marketing.also_available_in_pro.description": [
@@ -295,7 +299,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Sie wurde entwickelt, um Unternehmensanforderungen in Bezug auf erweiterte IAM, Compliance, Skalierbarkeit, Hochverfügbarkeit und Mandantenfähigkeit zu unterstützen."
+          "value": "Sie wurde entwickelt, um Unternehmensanforderungen in Bezug auf erweitertes IAM, Compliance, Skalierbarkeit, Hochverfügbarkeit und Mandantenfähigkeit zu unterstützen."
         }
       ]
     }
@@ -303,13 +307,13 @@
   "marketing.also_available_in_pro.title": [
     {
       "type": 0,
-      "value": "Auch in Pro verfügbar…"
+      "value": "Auch in Pro verfügbar …"
     }
   ],
   "marketing.also_available_in_pro.upgrade": [
     {
       "type": 0,
-      "value": "Upgrade auf Pro"
+      "value": "Zu Pro wechseln"
     }
   ],
   "marketing.auditing.description": [
@@ -319,7 +323,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Auditing ermöglicht es Unternehmen, Aufzeichnungen von verschlüsselten Unterhaltungen und Chat-Events zu führen, um Compliance- oder gesetzliche Anforderungen zu erfüllen."
+          "value": "Auditing ermöglicht es Organisationen, Aufzeichnungen von Ende-zu-Ende-verschlüsselten Unterhaltungen und Chat-Events zu führen, um Compliance- oder gesetzliche Anforderungen zu erfüllen."
         }
       ]
     },
@@ -397,7 +401,7 @@
           "children": [
             {
               "type": 0,
-              "value": "Überprüft alle Anfragen an und vom Server."
+              "value": "Überprüft alle Anfragen an und vom Server"
             }
           ]
         },
@@ -411,7 +415,7 @@
           "children": [
             {
               "type": 0,
-              "value": "Kann alle Anfragemetadaten zur Durchsetzung von Regeln verwenden."
+              "value": "Kann alle Anfragemetadaten zur Durchsetzung von Regeln verwenden"
             }
           ]
         },
@@ -425,7 +429,7 @@
           "children": [
             {
               "type": 0,
-              "value": "Pipeline-basierter Ansatz zur Verbindung von APIs und Regelsätzen."
+              "value": "Pipeline-basierter Ansatz zur Verbindung von APIs und Regelsätzen"
             }
           ]
         },
@@ -439,7 +443,7 @@
           "children": [
             {
               "type": 0,
-              "value": "Unterstützt Regel-Engine, die auf die Pipelines angewendet werden kann."
+              "value": "Austauschbare Regel-Engine, die auf die Pipelines angewendet werden kann"
             }
           ]
         }
@@ -459,7 +463,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Supervision ermöglicht es einer Organisation, alle Chats von einem zentralen Punkt aus zu verwalten. Ein „Supervisor”-Konto tritt definierten Chats mit Administratorrechten bei. Server-Administratoren können sich nahtlos über die Adminkonsole in das Konto einloggen, um ihre Chats zu verwalten und zu moderieren."
+          "value": "Supervision ermöglicht es einer Organisation, alle Chats von einem zentralen Punkt aus zu verwalten. Ein „Supervisor“-Konto tritt festgelegten Chats mit Administratorrechten für den Chat bei. Server-Administratoren können über die Administrationskonsole nahtlos als dieses Konto handeln, um ihre Chats zu verwalten und zu beaufsichtigen."
         }
       ]
     },
@@ -471,10 +475,6 @@
       "type": 8,
       "value": "ul",
       "children": [
-        {
-          "type": 0,
-          "value": " "
-        },
         {
           "type": 8,
           "value": "li",
@@ -537,13 +537,9 @@
           "children": [
             {
               "type": 0,
-              "value": "Das „Supervisor“-Konto kann entweder verschlüsselte Nachrichtinhalte lesen oder nicht (konfigurierbar)"
+              "value": "Das Supervisor-Konto kann verschlüsselte Nachrichteninhalte lesen oder nicht (konfigurierbar)"
             }
           ]
-        },
-        {
-          "type": 0,
-          "value": " "
         }
       ]
     }
@@ -623,7 +619,7 @@
   "pages.auditing.unavailable_alert.description": [
     {
       "type": 0,
-      "value": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsel zu ESS Pro, um sie zu aktivieren."
+      "value": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsle zu ESS Pro, um sie zu aktivieren."
     }
   ],
   "pages.auditing.unavailable_alert.title": [
@@ -645,7 +641,7 @@
     },
     {
       "type": 0,
-      "value": " is the latest LTS stream"
+      "value": " ist der neueste LTS-Stream"
     }
   ],
   "pages.dashboard.latest_ess_version": [
@@ -657,7 +653,7 @@
   "pages.dashboard.new_ess_lts_release": [
     {
       "type": 0,
-      "value": "(New LTS release)"
+      "value": "(Neues LTS-Release)"
     }
   ],
   "pages.dashboard.new_ess_release": [
@@ -687,7 +683,7 @@
   "pages.dashboard.running_latest_ess_lts": [
     {
       "type": 0,
-      "value": "(You're running the latest LTS release)"
+      "value": "(Du verwendest das neueste LTS-Release)"
     }
   ],
   "pages.dashboard.synapse_version": [
@@ -705,7 +701,7 @@
   "pages.devices.applications.client_id_label": [
     {
       "type": 0,
-      "value": "Geräte ID"
+      "value": "Client-ID"
     }
   ],
   "pages.devices.applications.count": [
@@ -717,7 +713,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Keine Anwendung"
+              "value": "Keine Anwendungen"
             }
           ]
         },
@@ -815,13 +811,13 @@
   "pages.devices.applications.redirect_uris_label": [
     {
       "type": 0,
-      "value": "Redirect URIs"
+      "value": "Redirect-URIs"
     }
   ],
   "pages.devices.applications.search_placeholder": [
     {
       "type": 0,
-      "value": "Suche nach Namen …"
+      "value": "Suche nach Namen …"
     }
   ],
   "pages.devices.applications.statistics.active_recently": [
@@ -927,7 +923,7 @@
   "pages.devices.legacy.details_label": [
     {
       "type": 0,
-      "value": "Details zu älteren Geräten"
+      "value": "Details zum Legacy-Gerät"
     }
   ],
   "pages.devices.legacy.device_column": [
@@ -1023,13 +1019,13 @@
   "pages.devices.legacy.finish.title": [
     {
       "type": 0,
-      "value": "Legacy-Gerät entfernen?"
+      "value": "Dieses Legacy-Gerät entfernen?"
     }
   ],
   "pages.devices.legacy.finished_at_label": [
     {
       "type": 0,
-      "value": "Abgemeldet um"
+      "value": "Abgemeldet am"
     }
   ],
   "pages.devices.legacy.last_active_ip_label": [
@@ -1075,7 +1071,7 @@
   "pages.devices.legacy.redirect_uri_label": [
     {
       "type": 0,
-      "value": "Redirect URI"
+      "value": "Redirect-URI"
     }
   ],
   "pages.devices.legacy.status_column": [
@@ -1199,7 +1195,7 @@
   "pages.devices.user.details_label": [
     {
       "type": 0,
-      "value": "Geräte Details"
+      "value": "Gerätedetails"
     }
   ],
   "pages.devices.user.device_column": [
@@ -1311,7 +1307,7 @@
   "pages.devices.user.finished_at_label": [
     {
       "type": 0,
-      "value": "Abgemeldet um"
+      "value": "Abgemeldet am"
     }
   ],
   "pages.devices.user.last_active_ip_label": [
@@ -1423,13 +1419,13 @@
   "pages.federation.allowlist.add_pattern.help": [
     {
       "type": 0,
-      "value": "Gib eine Domäne wie example.com ein oder verwende *, um alle Subdomänen zuzulassen, z. B. *.example.com"
+      "value": "Gib eine Domain wie example.com ein oder verwende *, um alle Subdomains zuzulassen, z. B. *.example.com"
     }
   ],
   "pages.federation.allowlist.empty": [
     {
       "type": 0,
-      "value": "Noch keine Domäne in der Zulassungsliste. Füge oben ein Domänen-Muster hinzu, um zu beginnen."
+      "value": "Noch keine Domains in der Zulassungsliste. Füge oben ein Domain-Muster hinzu, um zu beginnen."
     }
   ],
   "pages.federation.allowlist.heading": [
@@ -1469,7 +1465,7 @@
     },
     {
       "type": 0,
-      "value": " von der Positivliste entfernen?"
+      "value": " von der Zulassungsliste entfernen?"
     }
   ],
   "pages.federation.allowlist.remove_tooltip": [
@@ -1537,11 +1533,11 @@
       "type": 6,
       "value": "COUNT",
       "options": {
-        "zero": {
+        "=0": {
           "value": [
             {
               "type": 0,
-              "value": "Keine Domain"
+              "value": "Keine Domains"
             }
           ]
         },
@@ -1595,19 +1591,19 @@
   "pages.federation.sbg_not_enabled.description": [
     {
       "type": 0,
-      "value": "Wende dich an deinen Administrator, um dies zu aktivieren."
+      "value": "Wende dich an deinen Administrator, um es in der Konfiguration deiner Bereitstellung zu aktivieren."
     }
   ],
   "pages.federation.sbg_not_enabled.title": [
     {
       "type": 0,
-      "value": "Das Secure Border Gateway ist nicht aktiviert."
+      "value": "Secure Border Gateway ist in dieser Bereitstellung nicht aktiviert"
     }
   ],
   "pages.federation.search_placeholder": [
     {
       "type": 0,
-      "value": "Domains suchen …"
+      "value": "Domains suchen …"
     }
   ],
   "pages.federation.tab.allowed_domains": [
@@ -1625,7 +1621,7 @@
   "pages.federation.tab.section": [
     {
       "type": 0,
-      "value": "Föderation"
+      "value": "Föderationsansichten"
     }
   ],
   "pages.federation.table.server_name": [
@@ -1649,19 +1645,19 @@
   "pages.federation.unavailable_alert.description": [
     {
       "type": 0,
-      "value": "Secure Border Gateway ist in ESS Community nicht verfügbar. Aktualisiere bitte auf ESS Pro, um es zu aktivieren."
+      "value": "Secure Border Gateway ist in ESS Community nicht verfügbar. Wechsle zu ESS Pro, um es zu aktivieren."
     }
   ],
   "pages.federation.unavailable_alert.title": [
     {
       "type": 0,
-      "value": "Das Secure Border Gateway ist nicht aktiviert."
+      "value": "Secure Border Gateway ist in dieser Bereitstellung nicht aktiviert"
     }
   ],
   "pages.generic_error.go_home": [
     {
       "type": 0,
-      "value": "Gehe zur Startseite"
+      "value": "Zur Startseite"
     }
   ],
   "pages.generic_error.sign_out_and_reload": [
@@ -1687,13 +1683,45 @@
   "pages.generic_error.text": [
     {
       "type": 0,
-      "value": "Das könnte an einem Fehler liegen oder daran, dass der Homeserver nicht erreichbar ist. Du kannst versuchen, die Seite nochmal zu laden, zur vorherigen Seite zurückgehen oder alles zurücksetzen und zur Startseite zurückkehren."
+      "value": "Das könnte an einem Fehler liegen oder daran, dass der Homeserver nicht erreichbar ist. Du kannst die Seite erneut laden, zur vorherigen Seite zurückgehen oder alles zurücksetzen und zur Startseite zurückkehren."
     }
   ],
   "pages.generic_error.title": [
     {
       "type": 0,
       "value": "Ein unerwarteter Fehler ist aufgetreten"
+    }
+  ],
+  "pages.invalid_config.document_title": [
+    {
+      "type": 0,
+      "value": "Invalid configuration"
+    }
+  ],
+  "pages.invalid_config.issue": [
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "message"
+    }
+  ],
+  "pages.invalid_config.text": [
+    {
+      "type": 0,
+      "value": "Element Admin can't start until the administrator of this deployment fixes the problems below."
+    }
+  ],
+  "pages.invalid_config.title": [
+    {
+      "type": 0,
+      "value": "The configuration of this deployment is invalid"
     }
   ],
   "pages.landing.description": [
@@ -1717,13 +1745,13 @@
   "pages.login.errors.no_auth_metadata": [
     {
       "type": 0,
-      "value": "Das Laden der Metadaten des Servers für die Authentifizierung ist fehlgeschlagen. Der Homeserver ist möglicherweise nicht erreichbar oder nicht für die Verwendung des Matrix Authentication Service konfiguriert."
+      "value": "Die Metadaten des Servers für die Authentifizierung konnten nicht geladen werden. Synapse ist möglicherweise nicht erreichbar oder nicht für die Verwendung des Matrix Authentication Service konfiguriert."
     }
   ],
   "pages.login.errors.no_client_metadata": [
     {
       "type": 0,
-      "value": "Die Registrierung der Anwendung ist fehlgeschlagen. Der Matrix Authentication Service ist möglicherweise nicht erreichbar oder falsch konfiguriert."
+      "value": "Die Registrierung des Clients ist fehlgeschlagen. Der Matrix Authentication Service ist möglicherweise nicht erreichbar oder falsch konfiguriert."
     }
   ],
   "pages.login.errors.no_well_known": [
@@ -1747,19 +1775,19 @@
   "pages.login.session_expired.description": [
     {
       "type": 0,
-      "value": "Sign in again to continue."
+      "value": "Melde dich erneut an, um fortzufahren."
     }
   ],
   "pages.login.session_expired.title": [
     {
       "type": 0,
-      "value": "Your session has expired"
+      "value": "Deine Sitzung ist abgelaufen"
     }
   ],
   "pages.login.title": [
     {
       "type": 0,
-      "value": "Login"
+      "value": "Anmeldung"
     }
   ],
   "pages.personal_tokens.acting_user_column": [
@@ -1777,7 +1805,7 @@
   "pages.personal_tokens.actor_user_help": [
     {
       "type": 0,
-      "value": "Der Nutzer, in dessen Namen gehandelt wird"
+      "value": "Der Nutzer, in dessen Namen dieses Token handelt"
     }
   ],
   "pages.personal_tokens.actor_user_label": [
@@ -1809,7 +1837,7 @@
   "pages.personal_tokens.cant_regenerate_tooltip_generic": [
     {
       "type": 0,
-      "value": "Nur der Eigentümer des Tokens kann es neu generieren"
+      "value": "Nur der Inhaber des Tokens kann es neu generieren"
     }
   ],
   "pages.personal_tokens.count": [
@@ -1891,7 +1919,7 @@
   "pages.personal_tokens.device_id_help": [
     {
       "type": 0,
-      "value": "Bitte leer lassen, um eine zufällige 10-stellige Geräte-ID zu generieren"
+      "value": "Leer lassen, um eine zufällige Geräte-ID mit 10 Zeichen zu generieren"
     }
   ],
   "pages.personal_tokens.device_id_label": [
@@ -2053,7 +2081,7 @@
   "pages.personal_tokens.owner_user_label": [
     {
       "type": 0,
-      "value": "Eigentümer"
+      "value": "Inhaber"
     }
   ],
   "pages.personal_tokens.regenerate_confirm": [
@@ -2065,7 +2093,7 @@
   "pages.personal_tokens.regenerate_error": [
     {
       "type": 0,
-      "value": "Fehler beim Regenerieren des persönlichen Tokens"
+      "value": "Persönliches Token konnte nicht neu generiert werden"
     }
   ],
   "pages.personal_tokens.regenerate_success": [
@@ -2123,13 +2151,13 @@
   "pages.personal_tokens.revoke_token.error": [
     {
       "type": 0,
-      "value": "Token konnte nicht widerrufen werden."
+      "value": "Token konnte nicht widerrufen werden"
     }
   ],
   "pages.personal_tokens.revoke_token.title": [
     {
       "type": 0,
-      "value": "Diesen persönlichen Token widerrufen?"
+      "value": "Dieses persönliche Token widerrufen?"
     }
   ],
   "pages.personal_tokens.revoked_at_label": [
@@ -2171,7 +2199,7 @@
   "pages.personal_tokens.scopes_label": [
     {
       "type": 0,
-      "value": "Umfang"
+      "value": "Scopes"
     }
   ],
   "pages.personal_tokens.set_expiry_help": [
@@ -2225,7 +2253,7 @@
   "pages.personal_tokens.token_created_description": [
     {
       "type": 0,
-      "value": "Ein persönliches Token wurde erstellt. Kopiere es jetzt, da es nicht erneut angezeigt wird."
+      "value": "Dein persönliches Token wurde erstellt. Kopiere es jetzt, da es nicht erneut angezeigt wird."
     }
   ],
   "pages.personal_tokens.token_created_title": [
@@ -2237,7 +2265,7 @@
   "pages.personal_tokens.token_regenerated_description": [
     {
       "type": 0,
-      "value": "Ein persönliches Token wurde neu generiert. Kopiere es jetzt, da es nicht erneut angezeigt wird."
+      "value": "Dein persönliches Token wurde neu generiert. Kopiere es jetzt, da es nicht erneut angezeigt wird."
     }
   ],
   "pages.personal_tokens.token_regenerated_title": [
@@ -2315,13 +2343,13 @@
   "pages.registration_tokens.edit_properties.revoked_tooltip": [
     {
       "type": 0,
-      "value": "Widerrufung dieses Tokens aufheben, bevor du seine Eigenschaften bearbeitest"
+      "value": "Heb den Widerruf dieses Tokens auf, bevor du seine Eigenschaften bearbeitest"
     }
   ],
   "pages.registration_tokens.edit_token.error": [
     {
       "type": 0,
-      "value": "Die Änderungen konnten nicht gespeichert werden."
+      "value": "Die Änderungen konnten nicht gespeichert werden"
     }
   ],
   "pages.registration_tokens.edit_token_title": [
@@ -2339,7 +2367,7 @@
   "pages.registration_tokens.expires_at_help": [
     {
       "type": 0,
-      "value": "Ablaufdatum. Lass das Feld leer, wenn das Token nie ablaufen soll."
+      "value": "Wann das Token abläuft. Lass das Feld leer, wenn das Token nie ablaufen soll."
     }
   ],
   "pages.registration_tokens.expires_at_label": [
@@ -2441,13 +2469,13 @@
     },
     {
       "type": 0,
-      "value": " registrieren, solange die Widerrufung nicht aufgehoben ist."
+      "value": " registrieren, solange der Widerruf nicht aufgehoben ist."
     }
   ],
   "pages.registration_tokens.revoke_token.alert.title": [
     {
       "type": 0,
-      "value": "Der Token wird nicht mehr funktionieren"
+      "value": "Das Token wird nicht mehr funktionieren"
     }
   ],
   "pages.registration_tokens.revoke_token.error": [
@@ -2539,7 +2567,7 @@
       "type": 6,
       "value": "COUNT",
       "options": {
-        "zero": {
+        "=0": {
           "value": [
             {
               "type": 0,
@@ -2616,19 +2644,19 @@
   "pages.registration_tokens.unrevoke_token": [
     {
       "type": 0,
-      "value": "Widerruf des Tokens rückgängig machen"
+      "value": "Widerruf aufheben"
     }
   ],
   "pages.registration_tokens.unrevoke_token.error": [
     {
       "type": 0,
-      "value": "Die Widerrufung des Tokens konnte nicht aufgehoben werden"
+      "value": "Der Widerruf des Tokens konnte nicht aufgehoben werden"
     }
   ],
   "pages.registration_tokens.unrevoke_token.success": [
     {
       "type": 0,
-      "value": "Token Widerrufung aufgehoben"
+      "value": "Widerruf des Tokens aufgehoben"
     }
   ],
   "pages.registration_tokens.usage_count_label": [
@@ -2664,7 +2692,7 @@
   "pages.registration_tokens.valid_until_column": [
     {
       "type": 0,
-      "value": "Gültig bis"
+      "value": "Ablaufdatum"
     }
   ],
   "pages.rooms.columns.alias": [
@@ -2694,7 +2722,7 @@
   "pages.rooms.delete_room.alert.description": [
     {
       "type": 0,
-      "value": "Dadurch werden alle auf den Server hochgeladenen Nachrichten und Medien endgültig entfernt und diese Gruppe wird aus dem Verzeichnis entfernt. Mitglieder verlieren den Zugriff auf ihre Nachrichten, und die Gruppe wird aus ihrer Chatliste gelöscht."
+      "value": "Dadurch werden alle auf den Server hochgeladenen Nachrichten und Medien endgültig gelöscht und dieser Chat wird aus dem Verzeichnis entfernt. Mitglieder verlieren den Zugriff auf ihre Nachrichten, und der Chat wird aus ihrer Chatliste entfernt."
     }
   ],
   "pages.rooms.delete_room.alert.title": [
@@ -2706,7 +2734,7 @@
   "pages.rooms.delete_room.block.help": [
     {
       "type": 0,
-      "value": "Verhindern, dass Nutzer dem Raum nach dem Löschen wieder beitreten."
+      "value": "Verhindern, dass Nutzer dem Chat nach dem Löschen wieder beitreten."
     }
   ],
   "pages.rooms.delete_room.block.label": [
@@ -2742,7 +2770,7 @@
   "pages.rooms.deletion.cancelled.description": [
     {
       "type": 0,
-      "value": "Room deletion task was cancelled on "
+      "value": "Der Vorgang zum Löschen des Chats wurde am "
     },
     {
       "type": 3,
@@ -2751,7 +2779,7 @@
     },
     {
       "type": 0,
-      "value": " at "
+      "value": " um "
     },
     {
       "type": 4,
@@ -2760,19 +2788,19 @@
     },
     {
       "type": 0,
-      "value": "."
+      "value": " Uhr abgebrochen."
     }
   ],
   "pages.rooms.deletion.cancelled.title": [
     {
       "type": 0,
-      "value": "Deletion cancelled"
+      "value": "Löschen abgebrochen"
     }
   ],
   "pages.rooms.deletion.failure.description": [
     {
       "type": 0,
-      "value": "Der Vorgang zum Löschen eines Chats ist am "
+      "value": "Der Vorgang zum Löschen des Chats ist am "
     },
     {
       "type": 3,
@@ -2806,7 +2834,7 @@
   "pages.rooms.deletion.in_progress.description": [
     {
       "type": 0,
-      "value": "Der Vorgang zum Löschen eines Chats läuft seit "
+      "value": "Der Vorgang zum Löschen des Chats läuft seit "
     },
     {
       "type": 3,
@@ -2824,7 +2852,7 @@
     },
     {
       "type": 0,
-      "value": " Uhr."
+      "value": " Uhr.\t"
     }
   ],
   "pages.rooms.deletion.in_progress.title": [
@@ -2836,7 +2864,7 @@
   "pages.rooms.deletion.scheduled.description": [
     {
       "type": 0,
-      "value": "Das Löschen des Raums ist für den "
+      "value": "Das Löschen des Chats ist für den "
     },
     {
       "type": 3,
@@ -2854,19 +2882,19 @@
     },
     {
       "type": 0,
-      "value": " geplant."
+      "value": " Uhr geplant."
     }
   ],
   "pages.rooms.deletion.scheduled.title": [
     {
       "type": 0,
-      "value": "Raumlöschung geplant"
+      "value": "Löschen des Chats geplant"
     }
   ],
   "pages.rooms.deletion.success.description": [
     {
       "type": 0,
-      "value": "Die Aufgabe zum Löschen eines Chats wurde erfolgreich am "
+      "value": "Der Vorgang zum Löschen des Chats wurde am "
     },
     {
       "type": 3,
@@ -2884,7 +2912,7 @@
     },
     {
       "type": 0,
-      "value": " Uhr abgeschlossen."
+      "value": " Uhr erfolgreich abgeschlossen."
     }
   ],
   "pages.rooms.deletion.success.title": [
@@ -2908,7 +2936,7 @@
   "pages.rooms.filters.non_empty_rooms": [
     {
       "type": 0,
-      "value": "Genutzte Chats"
+      "value": "Nicht leere Chats"
     }
   ],
   "pages.rooms.filters.private_rooms": [
@@ -3012,7 +3040,7 @@
   "pages.rooms.search_placeholder": [
     {
       "type": 0,
-      "value": "Suchen …"
+      "value": "Suchen …"
     }
   ],
   "pages.rooms.title": [
@@ -3044,7 +3072,7 @@
   "pages.supervision.disabled_alert.description": [
     {
       "type": 0,
-      "value": "Diese Funktion ist Bestandteil deiner Subskription. Du kannst einen Administrator bitten, sie zu aktivieren."
+      "value": "Supervision ist in deinem Abonnement enthalten, aber in dieser Bereitstellung nicht aktiviert. In der ESS-Dokumentation erfährst du, wie du es aktivierst."
     }
   ],
   "pages.supervision.disabled_alert.title": [
@@ -3062,31 +3090,31 @@
   "pages.supervision.errors.cant_open.title": [
     {
       "type": 0,
-      "value": "Die Supervision-Oberfläche konnte nicht in einem neuen Fenster geöffnet werden."
+      "value": "Die Supervision-Oberfläche konnte nicht in einem neuen Fenster geöffnet werden"
     }
   ],
   "pages.supervision.errors.closed.description": [
     {
       "type": 0,
-      "value": "Supervision konnte nicht geöffnet werden – das Anmeldefenster wurde geschlossen, bevor die Anmeldung abgeschlossen war"
+      "value": "Das Supervision-Fenster wurde geschlossen, bevor die Anmeldung abgeschlossen war. Du kannst es erneut versuchen."
     }
   ],
   "pages.supervision.errors.closed.title": [
     {
       "type": 0,
-      "value": "Das Supervision-Fenster wurde vorzeitig geschlossen"
+      "value": "Supervision-Anmeldung abgebrochen"
     }
   ],
   "pages.supervision.errors.generic.title": [
     {
       "type": 0,
-      "value": "Beim Öffnen von Supervision ist ein unerwarteter Fehler aufgetreten"
+      "value": "Beim Öffnen der Supervision-Oberfläche ist ein unerwarteter Fehler aufgetreten"
     }
   ],
   "pages.supervision.launch": [
     {
       "type": 0,
-      "value": "Supervision Interface öffnen"
+      "value": "Supervision-Oberfläche öffnen"
     }
   ],
   "pages.supervision.missing_ui_address.description": [
@@ -3134,7 +3162,7 @@
   "pages.supervision.unavailable_alert.description": [
     {
       "type": 0,
-      "value": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsel zu ESS Pro, um sie zu aktivieren."
+      "value": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsle zu ESS Pro, um sie zu aktivieren."
     }
   ],
   "pages.supervision.unavailable_alert.title": [
@@ -3176,7 +3204,7 @@
   "pages.users.add_email.button": [
     {
       "type": 0,
-      "value": "E-Mail hinzufügen"
+      "value": "E-Mail-Adresse hinzufügen"
     }
   ],
   "pages.users.add_email.description": [
@@ -3194,7 +3222,7 @@
   "pages.users.add_email.error.email_invalid": [
     {
       "type": 0,
-      "value": "Ungültige E-Mail Adresse"
+      "value": "Ungültige E-Mail-Adresse"
     }
   ],
   "pages.users.add_email.error.email_missing": [
@@ -3206,25 +3234,25 @@
   "pages.users.add_email.success": [
     {
       "type": 0,
-      "value": "E-Mail Adresse hinzugefügt"
+      "value": "E-Mail-Adresse hinzugefügt"
     }
   ],
   "pages.users.add_email.title": [
     {
       "type": 0,
-      "value": "E-Mail hinzufügen"
+      "value": "E-Mail-Adresse hinzufügen"
     }
   ],
   "pages.users.add_upstream_link.error": [
     {
       "type": 0,
-      "value": "Fehler beim Verbinden des Upstream-Kontos"
+      "value": "Verknüpfung mit dem Upstream-Konto konnte nicht hinzugefügt werden"
     }
   ],
   "pages.users.add_upstream_link.success": [
     {
       "type": 0,
-      "value": "Link zum Upstream-Konto hinzugefügt"
+      "value": "Verknüpfung mit dem Upstream-Konto hinzugefügt\t"
     }
   ],
   "pages.users.columns.account_status": [
@@ -3248,13 +3276,13 @@
   "pages.users.deactivate_account.alert.description": [
     {
       "type": 0,
-      "value": "Der Nutzer wird durch diese Aktion automatisch von allen Geräten abgemeldet, alle Zugriffstoken werden entfernt, alle IDs von Drittanbietern werden entfernt und die Kontodaten werden dauerhaft entfernt."
+      "value": "Dadurch wird der Nutzer automatisch von allen Geräten abgemeldet, alle Zugriffstoken und alle IDs von Drittanbietern werden entfernt und die Kontodaten endgültig gelöscht."
     }
   ],
   "pages.users.deactivate_account.alert.title": [
     {
       "type": 0,
-      "value": "Du bist dabei, Nutzerdaten zu entfernen"
+      "value": "Du bist dabei, Nutzerdaten zu löschen"
     }
   ],
   "pages.users.deactivate_account.button": [
@@ -3278,7 +3306,7 @@
   "pages.users.deactivate_account.title": [
     {
       "type": 0,
-      "value": "Diesen Nutzer deaktivieren?"
+      "value": "Das Konto dieses Nutzers deaktivieren?"
     }
   ],
   "pages.users.delete_email.description": [
@@ -3306,25 +3334,25 @@
   "pages.users.delete_email.error": [
     {
       "type": 0,
-      "value": "E-Mail Adresse konnte nicht entfernt werden"
+      "value": "E-Mail-Adresse konnte nicht entfernt werden"
     }
   ],
   "pages.users.delete_email.success": [
     {
       "type": 0,
-      "value": "E-Mail Adresse entfernt"
+      "value": "E-Mail-Adresse entfernt"
     }
   ],
   "pages.users.delete_email.title": [
     {
       "type": 0,
-      "value": "E-Mail Adresse entfernen?"
+      "value": "E-Mail-Adresse entfernen?"
     }
   ],
   "pages.users.delete_upstream_link.description": [
     {
       "type": 0,
-      "value": "Soll die Verbindung zwischen diesem Nutzer ("
+      "value": "Soll die Verknüpfung zwischen diesem Nutzer ("
     },
     {
       "type": 1,
@@ -3332,7 +3360,7 @@
     },
     {
       "type": 0,
-      "value": ") mit diesem Upstream-Konto ("
+      "value": ") und diesem Upstream-Konto ("
     },
     {
       "type": 1,
@@ -3346,19 +3374,19 @@
   "pages.users.delete_upstream_link.error": [
     {
       "type": 0,
-      "value": "Upstream-Verbindung konnte nicht entfernt werden"
+      "value": "Upstream-Verknüpfung konnte nicht entfernt werden\t"
     }
   ],
   "pages.users.delete_upstream_link.success": [
     {
       "type": 0,
-      "value": "Upstream-Verbindung entfernt"
+      "value": "Upstream-Verknüpfung entfernt"
     }
   ],
   "pages.users.delete_upstream_link.title": [
     {
       "type": 0,
-      "value": "Verbindung mit dem Upstream-Konto entfernen?"
+      "value": "Verknüpfung mit dem Upstream-Konto entfernen?\t"
     }
   ],
   "pages.users.details_label": [
@@ -3434,7 +3462,7 @@
   "pages.users.lock_account.alert.description": [
     {
       "type": 0,
-      "value": "Dieser Nutzer wird automatisch auf allen angemeldeten Geräten gesperrt und kann sich erst bei neuen Geräten anmelden, wenn diese entsperrt wurden."
+      "value": "Dieser Nutzer wird automatisch auf allen Geräten gesperrt, auf denen das Konto angemeldet ist, und kann sich erst nach dem Entsperren wieder auf neuen Geräten anmelden."
     }
   ],
   "pages.users.lock_account.alert.title": [
@@ -3496,7 +3524,7 @@
   "pages.users.new_user.error_message": [
     {
       "type": 0,
-      "value": "Fehler beim Anlegen des Nutzers"
+      "value": "Nutzer konnte nicht erstellt werden"
     }
   ],
   "pages.users.new_user.invalid_localpart": [
@@ -3526,7 +3554,7 @@
   "pages.users.new_user.success_message": [
     {
       "type": 0,
-      "value": "Nutzer angelegt"
+      "value": "Nutzer erstellt"
     }
   ],
   "pages.users.not_found.description": [
@@ -3578,7 +3606,7 @@
   "pages.users.search_placeholder": [
     {
       "type": 0,
-      "value": "Nutzer suchen …"
+      "value": "Nutzer suchen …"
     }
   ],
   "pages.users.set_admin.alert.description": [
@@ -3680,7 +3708,7 @@
   "pages.users.set_password.password_match": [
     {
       "type": 0,
-      "value": "Passwörter stimmen überein"
+      "value": "Passwörter stimmen überein!"
     }
   ],
   "pages.users.set_password.submit": [
@@ -3728,7 +3756,7 @@
   "pages.users.unlock_account.error": [
     {
       "type": 0,
-      "value": "Entsperren des Kontos ist fehlgeschlagen"
+      "value": "Konto konnte nicht entsperrt werden"
     }
   ],
   "pages.users.unlock_account.success": [
@@ -3742,7 +3770,7 @@
       "type": 6,
       "value": "COUNT",
       "options": {
-        "zero": {
+        "=0": {
           "value": [
             {
               "type": 0,
@@ -3904,7 +3932,7 @@
   "ui.data_table.loading_more": [
     {
       "type": 0,
-      "value": "Weitere werden geladen …"
+      "value": "Weitere werden geladen …"
     }
   ],
   "ui.destination_status.failing": [
@@ -4010,7 +4038,7 @@
   "ui.device_status.never_used.tooltip": [
     {
       "type": 0,
-      "value": "Dieses Gerät wurde noch nicht benutzt."
+      "value": "Dieses Gerät wurde noch nicht verwendet."
     }
   ],
   "ui.device_status.recently_used": [
@@ -4068,7 +4096,7 @@
   "ui.language_switcher.description": [
     {
       "type": 0,
-      "value": "Wähle deine bevorzugte Sprache für die Benutzeroberfläche."
+      "value": "Wähle deine bevorzugte Sprache für die Oberfläche."
     }
   ],
   "ui.language_switcher.language_list_label": [
@@ -4086,7 +4114,7 @@
   "ui.user_picker.loading_list": [
     {
       "type": 0,
-      "value": "Wird geladen …"
+      "value": "Wird geladen …"
     }
   ],
   "ui.user_picker.no_match": [
@@ -4098,7 +4126,7 @@
   "ui.user_picker.no_match_help": [
     {
       "type": 0,
-      "value": "Probier einen anderen Suchbegriff. Diese Funktion findet nur aktive Nutzer auf "
+      "value": "Versuche es mit einem anderen Suchbegriff. Diese Funktion findet nur aktive Nutzer auf "
     },
     {
       "type": 1,
@@ -4106,7 +4134,7 @@
     },
     {
       "type": 0,
-      "value": " unter Verwendung des lokalen Teils."
+      "value": " anhand des lokalen Teils."
     }
   ]
 }

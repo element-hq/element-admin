@@ -39,7 +39,7 @@
     "message": "Filter"
   },
   "common.loading": {
-    "message": "Wird geladen …"
+    "message": "Wird geladen …"
   },
   "errors.authorization_denied": {
     "message": "Die Anmeldung wurde abgebrochen."
@@ -54,7 +54,7 @@
     "message": "JSON-Antwort von {url} konnte nicht dekodiert werden"
   },
   "errors.http_status": {
-    "message": "Anfrage an {url} fehlgeschlagen mit Statuscode {status} {statusText}"
+    "message": "Anfrage an {url} mit Statuscode {status} {statusText} fehlgeschlagen"
   },
   "errors.mas_api": {
     "message": "Der Authentifizierungsdienst des Homeservers hat einen Fehler zurückgegeben: {errorMessage}"
@@ -69,10 +69,10 @@
     "message": "Nicht angemeldet"
   },
   "errors.oauth": {
-    "message": "The homeserver's authentication service returned an error: {errorMessage}"
+    "message": "Der Authentifizierungsdienst des Homeservers hat einen Fehler zurückgegeben: {errorMessage}"
   },
   "errors.unauthorized": {
-    "message": "Your session is no longer valid"
+    "message": "Deine Sitzung ist nicht mehr gültig"
   },
   "footer.copyright_notice": {
     "message": "Copyright © {now, date, ::yyyy}"
@@ -87,31 +87,31 @@
     "message": "Datenschutz"
   },
   "header.user_menu.title": {
-    "message": "Konto-Menü"
+    "message": "Kontomenü"
   },
   "marketing.also_available_in_pro.description": {
-    "message": "<p><link>ESS Pro</link> ist die kommerzielle Backend-Distribution von Element.</p> <p>Sie umfasst alle Funktionen von ESS Community sowie zusätzliche Funktionen und Dienste, die auf professionelle Umgebungen mit mehr als 100 Nutzern bis hin zu Millionen von Nutzern zugeschnitten sind.</p> <p>Sie wurde entwickelt, um Unternehmensanforderungen in Bezug auf erweiterte IAM, Compliance, Skalierbarkeit, Hochverfügbarkeit und Mandantenfähigkeit zu unterstützen.</p>"
+    "message": "<p><link>ESS Pro</link> ist die kommerzielle Backend-Distribution von Element.</p> <p>Sie umfasst alle Funktionen von ESS Community sowie zusätzliche Funktionen und Dienste, die auf professionelle Umgebungen mit mehr als 100 Nutzern bis hin zu Millionen von Nutzern zugeschnitten sind.</p> <p>Sie wurde entwickelt, um Unternehmensanforderungen in Bezug auf erweitertes IAM, Compliance, Skalierbarkeit, Hochverfügbarkeit und Mandantenfähigkeit zu unterstützen.</p>"
   },
   "marketing.also_available_in_pro.title": {
-    "message": "Auch in Pro verfügbar…"
+    "message": "Auch in Pro verfügbar …"
   },
   "marketing.also_available_in_pro.upgrade": {
-    "message": "Upgrade auf Pro"
+    "message": "Zu Pro wechseln"
   },
   "marketing.auditing.description": {
-    "message": "<p>Auditing ermöglicht es Unternehmen, Aufzeichnungen von verschlüsselten Unterhaltungen und Chat-Events zu führen, um Compliance- oder gesetzliche Anforderungen zu erfüllen.</p> <p>Wenn diese Funktion aktiviert ist, ist für alle Endnutzer sichtbar, welche Chats aufgezeichnet werden, um die Transparenz des Auditing-Prozesses zu gewährleisten.</p> <p>Das Auditing kann entsprechend den spezifischen Anforderungen einer Organisation konfiguriert werden. So können beispielsweise Direktnachrichten zwischen zwei Personen ausgeschlossen werden, sodass nur Gruppengespräche aufgezeichnet werden.</p> <p>Audit-Daten werden als Stream maschinenlesbarer Events im JSON-Format entweder im Dateispeicher oder in S3 gespeichert und können zur weiteren Filterung und Analyse an Log-Analyse-Tools weitergeleitet werden.</p>"
+    "message": "<p>Auditing ermöglicht es Organisationen, Aufzeichnungen von Ende-zu-Ende-verschlüsselten Unterhaltungen und Chat-Events zu führen, um Compliance- oder gesetzliche Anforderungen zu erfüllen.</p> <p>Wenn diese Funktion aktiviert ist, ist für alle Endnutzer sichtbar, welche Chats aufgezeichnet werden, um die Transparenz des Auditing-Prozesses zu gewährleisten.</p> <p>Das Auditing kann entsprechend den spezifischen Anforderungen einer Organisation konfiguriert werden. So können beispielsweise Direktnachrichten zwischen zwei Personen ausgeschlossen werden, sodass nur Gruppengespräche aufgezeichnet werden.</p> <p>Audit-Daten werden als Stream maschinenlesbarer Events im JSON-Format entweder im Dateispeicher oder in S3 gespeichert und können zur weiteren Filterung und Analyse an Log-Analyse-Tools weitergeleitet werden.</p>"
   },
   "marketing.auditing.title": {
     "message": "Auditing"
   },
   "marketing.sbg.description": {
-    "message": "<p>Secure Border Gateway ist eine Firewall auf Anwendungsebene für Matrix-Server.</p> <ul><li>Überprüft alle Anfragen an und vom Server.</li> <li>Kann alle Anfragemetadaten zur Durchsetzung von Regeln verwenden.</li> <li>Pipeline-basierter Ansatz zur Verbindung von APIs und Regelsätzen.</li> <li>Unterstützt Regel-Engine, die auf die Pipelines angewendet werden kann.</li></ul>"
+    "message": "<p>Secure Border Gateway ist eine Firewall auf Anwendungsebene für Matrix-Server.</p> <ul><li>Überprüft alle Anfragen an und vom Server</li> <li>Kann alle Anfragemetadaten zur Durchsetzung von Regeln verwenden</li> <li>Pipeline-basierter Ansatz zur Verbindung von APIs und Regelsätzen</li> <li>Austauschbare Regel-Engine, die auf die Pipelines angewendet werden kann</li></ul>"
   },
   "marketing.sbg.title": {
     "message": "Secure Border Gateway"
   },
   "marketing.supervision.description": {
-    "message": "<p>Supervision ermöglicht es einer Organisation, alle Chats von einem zentralen Punkt aus zu verwalten. Ein „Supervisor”-Konto tritt definierten Chats mit Administratorrechten bei. Server-Administratoren können sich nahtlos über die Adminkonsole in das Konto einloggen, um ihre Chats zu verwalten und zu moderieren.</p> <ul> <li>Chats und deren Einstellungen verwalten (Name, Thema, Berechtigungen usw.)</li> <li>Chat-Mitgliedschaften verwalten</li> <li>Unerwünschte Nachrichten und hochgeladene Medien entfernen</li> <li>Verlassene Chats wiederherstellen (alle Nutzer haben den Chat verlassen)</li> <li>Das „Supervisor“-Konto kann entweder verschlüsselte Nachrichtinhalte lesen oder nicht (konfigurierbar)</li> </ul>"
+    "message": "<p>Supervision ermöglicht es einer Organisation, alle Chats von einem zentralen Punkt aus zu verwalten. Ein „Supervisor“-Konto tritt festgelegten Chats mit Administratorrechten für den Chat bei. Server-Administratoren können über die Administrationskonsole nahtlos als dieses Konto handeln, um ihre Chats zu verwalten und zu beaufsichtigen.</p> <ul><li>Chats und deren Einstellungen verwalten (Name, Thema, Berechtigungen usw.)</li> <li>Chat-Mitgliedschaften verwalten</li> <li>Unerwünschte Nachrichten und hochgeladene Medien entfernen</li> <li>Verlassene Chats wiederherstellen (alle Nutzer haben den Chat verlassen)</li> <li>Das Supervisor-Konto kann verschlüsselte Nachrichteninhalte lesen oder nicht (konfigurierbar)</li></ul>"
   },
   "marketing.supervision.title": {
     "message": "Supervision"
@@ -150,7 +150,7 @@
     "message": "Auditing"
   },
   "pages.auditing.unavailable_alert.description": {
-    "message": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsel zu ESS Pro, um sie zu aktivieren."
+    "message": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsle zu ESS Pro, um sie zu aktivieren."
   },
   "pages.auditing.unavailable_alert.title": {
     "message": "Auditing ist in ESS Pro verfügbar"
@@ -159,13 +159,13 @@
     "message": "ESS-Version"
   },
   "pages.dashboard.latest_ess_lts_stream": {
-    "message": "{stream} is the latest LTS stream"
+    "message": "{stream} ist der neueste LTS-Stream"
   },
   "pages.dashboard.latest_ess_version": {
     "message": "Neueste ESS-Version"
   },
   "pages.dashboard.new_ess_lts_release": {
-    "message": "(New LTS release)"
+    "message": "(Neues LTS-Release)"
   },
   "pages.dashboard.new_ess_release": {
     "message": "(Neues Release)"
@@ -180,7 +180,7 @@
     "message": "(Du verwendest die neueste Version)"
   },
   "pages.dashboard.running_latest_ess_lts": {
-    "message": "(You're running the latest LTS release)"
+    "message": "(Du verwendest das neueste LTS-Release)"
   },
   "pages.dashboard.synapse_version": {
     "message": "Synapse-Version"
@@ -189,10 +189,10 @@
     "message": "Dashboard"
   },
   "pages.devices.applications.client_id_label": {
-    "message": "Geräte ID"
+    "message": "Client-ID"
   },
   "pages.devices.applications.count": {
-    "message": "{COUNT, plural, =0 {Keine Anwendung} one {# Anwendung} other {# Anwendungen}}"
+    "message": "{COUNT, plural, =0 {Keine Anwendungen} one {# Anwendung} other {# Anwendungen}}"
   },
   "pages.devices.applications.description": {
     "message": "Anwendungen sind OAuth 2.0-Clients, bei denen sich Nutzer anmelden."
@@ -219,10 +219,10 @@
     "message": "Anwendung nicht gefunden"
   },
   "pages.devices.applications.redirect_uris_label": {
-    "message": "Redirect URIs"
+    "message": "Redirect-URIs"
   },
   "pages.devices.applications.search_placeholder": {
-    "message": "Suche nach Namen …"
+    "message": "Suche nach Namen …"
   },
   "pages.devices.applications.statistics.active_recently": {
     "message": "In den letzten 7 Tagen aktiv"
@@ -258,7 +258,7 @@
     "message": "Legacy-Geräte sind Anmeldungen von Clients, die noch nicht auf OAuth 2.0 migriert wurden."
   },
   "pages.devices.legacy.details_label": {
-    "message": "Details zu älteren Geräten"
+    "message": "Details zum Legacy-Gerät"
   },
   "pages.devices.legacy.device_column": {
     "message": "Gerät"
@@ -300,10 +300,10 @@
     "message": "Legacy-Gerät entfernt"
   },
   "pages.devices.legacy.finish.title": {
-    "message": "Legacy-Gerät entfernen?"
+    "message": "Dieses Legacy-Gerät entfernen?"
   },
   "pages.devices.legacy.finished_at_label": {
-    "message": "Abgemeldet um"
+    "message": "Abgemeldet am"
   },
   "pages.devices.legacy.last_active_ip_label": {
     "message": "Letzte aktive IP-Adresse"
@@ -318,7 +318,7 @@
     "message": "Legacy-Gerät nicht gefunden"
   },
   "pages.devices.legacy.redirect_uri_label": {
-    "message": "Redirect URI"
+    "message": "Redirect-URI"
   },
   "pages.devices.legacy.status_column": {
     "message": "Status"
@@ -363,7 +363,7 @@
     "message": "Ein Gerät stellt eine einzelne Anmeldung eines Nutzers in einer Anwendung dar. Beim Abmelden eines Geräts wird dessen Zugriff sofort widerrufen."
   },
   "pages.devices.user.details_label": {
-    "message": "Geräte Details"
+    "message": "Gerätedetails"
   },
   "pages.devices.user.device_column": {
     "message": "Gerät"
@@ -411,7 +411,7 @@
     "message": "Dieses Gerät entfernen?"
   },
   "pages.devices.user.finished_at_label": {
-    "message": "Abgemeldet um"
+    "message": "Abgemeldet am"
   },
   "pages.devices.user.last_active_ip_label": {
     "message": "Letzte aktive IP-Adresse"
@@ -459,10 +459,10 @@
     "message": "Muster hinzufügen"
   },
   "pages.federation.allowlist.add_pattern.help": {
-    "message": "Gib eine Domäne wie example.com ein oder verwende *, um alle Subdomänen zuzulassen, z. B. *.example.com"
+    "message": "Gib eine Domain wie example.com ein oder verwende *, um alle Subdomains zuzulassen, z. B. *.example.com"
   },
   "pages.federation.allowlist.empty": {
-    "message": "Noch keine Domäne in der Zulassungsliste. Füge oben ein Domänen-Muster hinzu, um zu beginnen."
+    "message": "Noch keine Domains in der Zulassungsliste. Füge oben ein Domain-Muster hinzu, um zu beginnen."
   },
   "pages.federation.allowlist.heading": {
     "message": "Liste der Muster, die für eine Föderation mit dir zugelassen sind"
@@ -480,7 +480,7 @@
     "message": "Du bist dabei, die Föderation mit diesem Server zu beenden"
   },
   "pages.federation.allowlist.remove_confirm.title": {
-    "message": "{serverName} von der Positivliste entfernen?"
+    "message": "{serverName} von der Zulassungsliste entfernen?"
   },
   "pages.federation.allowlist.remove_tooltip": {
     "message": "Von der Zulassungsliste entfernen"
@@ -513,7 +513,7 @@
     "message": "Zieldetails"
   },
   "pages.federation.domain_count": {
-    "message": "{COUNT, plural, zero {Keine Domain} one {# Domain} other {# Domains}}"
+    "message": "{COUNT, plural, =0 {Keine Domains} one {# Domain} other {# Domains}}"
   },
   "pages.federation.not_found.description": {
     "message": "Das angeforderte Ziel ({destination}) konnte nicht gefunden werden."
@@ -522,13 +522,13 @@
     "message": "Ziel nicht gefunden"
   },
   "pages.federation.sbg_not_enabled.description": {
-    "message": "Wende dich an deinen Administrator, um dies zu aktivieren."
+    "message": "Wende dich an deinen Administrator, um es in der Konfiguration deiner Bereitstellung zu aktivieren."
   },
   "pages.federation.sbg_not_enabled.title": {
-    "message": "Das Secure Border Gateway ist nicht aktiviert."
+    "message": "Secure Border Gateway ist in dieser Bereitstellung nicht aktiviert"
   },
   "pages.federation.search_placeholder": {
-    "message": "Domains suchen …"
+    "message": "Domains suchen …"
   },
   "pages.federation.tab.allowed_domains": {
     "message": "Zulässige Domains"
@@ -537,7 +537,7 @@
     "message": "Bekannte Domains"
   },
   "pages.federation.tab.section": {
-    "message": "Föderation"
+    "message": "Föderationsansichten"
   },
   "pages.federation.table.server_name": {
     "message": "Servername"
@@ -549,13 +549,13 @@
     "message": "Föderation"
   },
   "pages.federation.unavailable_alert.description": {
-    "message": "Secure Border Gateway ist in ESS Community nicht verfügbar. Aktualisiere bitte auf ESS Pro, um es zu aktivieren."
+    "message": "Secure Border Gateway ist in ESS Community nicht verfügbar. Wechsle zu ESS Pro, um es zu aktivieren."
   },
   "pages.federation.unavailable_alert.title": {
-    "message": "Das Secure Border Gateway ist nicht aktiviert."
+    "message": "Secure Border Gateway ist in dieser Bereitstellung nicht aktiviert"
   },
   "pages.generic_error.go_home": {
-    "message": "Gehe zur Startseite"
+    "message": "Zur Startseite"
   },
   "pages.generic_error.sign_out_and_reload": {
     "message": "Abmelden und neu laden"
@@ -564,10 +564,22 @@
     "message": "{name}: {message}"
   },
   "pages.generic_error.text": {
-    "message": "Das könnte an einem Fehler liegen oder daran, dass der Homeserver nicht erreichbar ist. Du kannst versuchen, die Seite nochmal zu laden, zur vorherigen Seite zurückgehen oder alles zurücksetzen und zur Startseite zurückkehren."
+    "message": "Das könnte an einem Fehler liegen oder daran, dass der Homeserver nicht erreichbar ist. Du kannst die Seite erneut laden, zur vorherigen Seite zurückgehen oder alles zurücksetzen und zur Startseite zurückkehren."
   },
   "pages.generic_error.title": {
     "message": "Ein unerwarteter Fehler ist aufgetreten"
+  },
+  "pages.invalid_config.document_title": {
+    "message": "Invalid configuration"
+  },
+  "pages.invalid_config.issue": {
+    "message": "{path}: {message}"
+  },
+  "pages.invalid_config.text": {
+    "message": "Element Admin can't start until the administrator of this deployment fixes the problems below."
+  },
+  "pages.invalid_config.title": {
+    "message": "The configuration of this deployment is invalid"
   },
   "pages.landing.description": {
     "message": "Verwalte die Bereitstellung der Element-App für deine Organisation oder Community."
@@ -579,10 +591,10 @@
     "message": "Für die Anmeldung ist eine sichere Verbindung erforderlich. Lade diese Seite über https:// neu und versuche es erneut."
   },
   "pages.login.errors.no_auth_metadata": {
-    "message": "Das Laden der Metadaten des Servers für die Authentifizierung ist fehlgeschlagen. Der Homeserver ist möglicherweise nicht erreichbar oder nicht für die Verwendung des Matrix Authentication Service konfiguriert."
+    "message": "Die Metadaten des Servers für die Authentifizierung konnten nicht geladen werden. Synapse ist möglicherweise nicht erreichbar oder nicht für die Verwendung des Matrix Authentication Service konfiguriert."
   },
   "pages.login.errors.no_client_metadata": {
-    "message": "Die Registrierung der Anwendung ist fehlgeschlagen. Der Matrix Authentication Service ist möglicherweise nicht erreichbar oder falsch konfiguriert."
+    "message": "Die Registrierung des Clients ist fehlgeschlagen. Der Matrix Authentication Service ist möglicherweise nicht erreichbar oder falsch konfiguriert."
   },
   "pages.login.errors.no_well_known": {
     "message": "Das well-known-Dokument des Servers konnte nicht geladen werden. Der Servername ist möglicherweise ungültig."
@@ -594,13 +606,13 @@
     "message": "Servername"
   },
   "pages.login.session_expired.description": {
-    "message": "Sign in again to continue."
+    "message": "Melde dich erneut an, um fortzufahren."
   },
   "pages.login.session_expired.title": {
-    "message": "Your session has expired"
+    "message": "Deine Sitzung ist abgelaufen"
   },
   "pages.login.title": {
-    "message": "Login"
+    "message": "Anmeldung"
   },
   "pages.personal_tokens.acting_user_column": {
     "message": "Handelnder Nutzer"
@@ -609,7 +621,7 @@
     "message": "Handelnder Nutzer"
   },
   "pages.personal_tokens.actor_user_help": {
-    "message": "Der Nutzer, in dessen Namen gehandelt wird"
+    "message": "Der Nutzer, in dessen Namen dieses Token handelt"
   },
   "pages.personal_tokens.actor_user_label": {
     "message": "Handelnder Nutzer"
@@ -621,7 +633,7 @@
     "message": "Nur {ownerMxid} kann dieses Token neu generieren"
   },
   "pages.personal_tokens.cant_regenerate_tooltip_generic": {
-    "message": "Nur der Eigentümer des Tokens kann es neu generieren"
+    "message": "Nur der Inhaber des Tokens kann es neu generieren"
   },
   "pages.personal_tokens.count": {
     "message": "{count, plural, =0 {Kein persönliches Token} one {# persönliches Token} other {# persönliche Token}}"
@@ -645,7 +657,7 @@
     "message": "Details zum persönlichen Token"
   },
   "pages.personal_tokens.device_id_help": {
-    "message": "Bitte leer lassen, um eine zufällige 10-stellige Geräte-ID zu generieren"
+    "message": "Leer lassen, um eine zufällige Geräte-ID mit 10 Zeichen zu generieren"
   },
   "pages.personal_tokens.device_id_label": {
     "message": "Geräte-ID"
@@ -726,13 +738,13 @@
     "message": "Persönliches Token nicht gefunden"
   },
   "pages.personal_tokens.owner_user_label": {
-    "message": "Eigentümer"
+    "message": "Inhaber"
   },
   "pages.personal_tokens.regenerate_confirm": {
     "message": "Token neu generieren"
   },
   "pages.personal_tokens.regenerate_error": {
-    "message": "Fehler beim Regenerieren des persönlichen Tokens"
+    "message": "Persönliches Token konnte nicht neu generiert werden"
   },
   "pages.personal_tokens.regenerate_success": {
     "message": "Persönliches Token erfolgreich neu generiert"
@@ -759,10 +771,10 @@
     "message": "Dies kann nicht rückgängig gemacht werden"
   },
   "pages.personal_tokens.revoke_token.error": {
-    "message": "Token konnte nicht widerrufen werden."
+    "message": "Token konnte nicht widerrufen werden"
   },
   "pages.personal_tokens.revoke_token.title": {
-    "message": "Diesen persönlichen Token widerrufen?"
+    "message": "Dieses persönliche Token widerrufen?"
   },
   "pages.personal_tokens.revoked_at_label": {
     "message": "Widerrufen am"
@@ -783,7 +795,7 @@
     "message": "Scopes"
   },
   "pages.personal_tokens.scopes_label": {
-    "message": "Umfang"
+    "message": "Scopes"
   },
   "pages.personal_tokens.set_expiry_help": {
     "message": "Andernfalls läuft das Token nie ab"
@@ -810,13 +822,13 @@
     "message": "Persönliche Token"
   },
   "pages.personal_tokens.token_created_description": {
-    "message": "Ein persönliches Token wurde erstellt. Kopiere es jetzt, da es nicht erneut angezeigt wird."
+    "message": "Dein persönliches Token wurde erstellt. Kopiere es jetzt, da es nicht erneut angezeigt wird."
   },
   "pages.personal_tokens.token_created_title": {
     "message": "Persönliches Token erstellt"
   },
   "pages.personal_tokens.token_regenerated_description": {
-    "message": "Ein persönliches Token wurde neu generiert. Kopiere es jetzt, da es nicht erneut angezeigt wird."
+    "message": "Dein persönliches Token wurde neu generiert. Kopiere es jetzt, da es nicht erneut angezeigt wird."
   },
   "pages.personal_tokens.token_regenerated_title": {
     "message": "Token neu generiert"
@@ -855,10 +867,10 @@
     "message": "Eigenschaften bearbeiten"
   },
   "pages.registration_tokens.edit_properties.revoked_tooltip": {
-    "message": "Widerrufung dieses Tokens aufheben, bevor du seine Eigenschaften bearbeitest"
+    "message": "Heb den Widerruf dieses Tokens auf, bevor du seine Eigenschaften bearbeitest"
   },
   "pages.registration_tokens.edit_token.error": {
-    "message": "Die Änderungen konnten nicht gespeichert werden."
+    "message": "Die Änderungen konnten nicht gespeichert werden"
   },
   "pages.registration_tokens.edit_token_title": {
     "message": "Registrierungstoken bearbeiten"
@@ -867,7 +879,7 @@
     "message": "Ablaufdatum"
   },
   "pages.registration_tokens.expires_at_help": {
-    "message": "Ablaufdatum. Lass das Feld leer, wenn das Token nie ablaufen soll."
+    "message": "Wann das Token abläuft. Lass das Feld leer, wenn das Token nie ablaufen soll."
   },
   "pages.registration_tokens.expires_at_label": {
     "message": "Ablaufdatum"
@@ -906,10 +918,10 @@
     "message": "Token widerrufen"
   },
   "pages.registration_tokens.revoke_token.alert.description": {
-    "message": "Niemand kann sich mit {token} registrieren, solange die Widerrufung nicht aufgehoben ist."
+    "message": "Niemand kann sich mit {token} registrieren, solange der Widerruf nicht aufgehoben ist."
   },
   "pages.registration_tokens.revoke_token.alert.title": {
-    "message": "Der Token wird nicht mehr funktionieren"
+    "message": "Das Token wird nicht mehr funktionieren"
   },
   "pages.registration_tokens.revoke_token.error": {
     "message": "Token konnte nicht widerrufen werden"
@@ -954,7 +966,7 @@
     "message": "Token"
   },
   "pages.registration_tokens.token_count": {
-    "message": "{COUNT, plural, zero {Keine Token} one {# Token} other {# Token}}"
+    "message": "{COUNT, plural, =0 {Keine Token} one {# Token} other {# Token}}"
   },
   "pages.registration_tokens.token_uses.limited": {
     "message": "{uses, number} / {limit, number}"
@@ -969,13 +981,13 @@
     "message": "Für unbegrenzte Nutzung leer lassen"
   },
   "pages.registration_tokens.unrevoke_token": {
-    "message": "Widerruf des Tokens rückgängig machen"
+    "message": "Widerruf aufheben"
   },
   "pages.registration_tokens.unrevoke_token.error": {
-    "message": "Die Widerrufung des Tokens konnte nicht aufgehoben werden"
+    "message": "Der Widerruf des Tokens konnte nicht aufgehoben werden"
   },
   "pages.registration_tokens.unrevoke_token.success": {
-    "message": "Token Widerrufung aufgehoben"
+    "message": "Widerruf des Tokens aufgehoben"
   },
   "pages.registration_tokens.usage_count_label": {
     "message": "Nutzungsanzahl"
@@ -993,7 +1005,7 @@
     "message": "Verwendungen"
   },
   "pages.registration_tokens.valid_until_column": {
-    "message": "Gültig bis"
+    "message": "Ablaufdatum"
   },
   "pages.rooms.columns.alias": {
     "message": "Adresse"
@@ -1008,13 +1020,13 @@
     "message": "Sichtbarkeit"
   },
   "pages.rooms.delete_room.alert.description": {
-    "message": "Dadurch werden alle auf den Server hochgeladenen Nachrichten und Medien endgültig entfernt und diese Gruppe wird aus dem Verzeichnis entfernt. Mitglieder verlieren den Zugriff auf ihre Nachrichten, und die Gruppe wird aus ihrer Chatliste gelöscht."
+    "message": "Dadurch werden alle auf den Server hochgeladenen Nachrichten und Medien endgültig gelöscht und dieser Chat wird aus dem Verzeichnis entfernt. Mitglieder verlieren den Zugriff auf ihre Nachrichten, und der Chat wird aus ihrer Chatliste entfernt."
   },
   "pages.rooms.delete_room.alert.title": {
     "message": "Du bist im Begriff, Chat-Daten zu löschen"
   },
   "pages.rooms.delete_room.block.help": {
-    "message": "Verhindern, dass Nutzer dem Raum nach dem Löschen wieder beitreten."
+    "message": "Verhindern, dass Nutzer dem Chat nach dem Löschen wieder beitreten."
   },
   "pages.rooms.delete_room.block.label": {
     "message": "Chat sperren"
@@ -1032,31 +1044,31 @@
     "message": "Diesen Chat löschen?"
   },
   "pages.rooms.deletion.cancelled.description": {
-    "message": "Room deletion task was cancelled on {timestamp, date, short} at {timestamp, time, short}."
+    "message": "Der Vorgang zum Löschen des Chats wurde am {timestamp, date, short} um {timestamp, time, short} Uhr abgebrochen."
   },
   "pages.rooms.deletion.cancelled.title": {
-    "message": "Deletion cancelled"
+    "message": "Löschen abgebrochen"
   },
   "pages.rooms.deletion.failure.description": {
-    "message": "Der Vorgang zum Löschen eines Chats ist am {timestamp, date, short} um {timestamp, time, short} Uhr mit folgendem Fehler fehlgeschlagen: {error}"
+    "message": "Der Vorgang zum Löschen des Chats ist am {timestamp, date, short} um {timestamp, time, short} Uhr mit folgendem Fehler fehlgeschlagen: {error}"
   },
   "pages.rooms.deletion.failure.title": {
     "message": "Löschen fehlgeschlagen"
   },
   "pages.rooms.deletion.in_progress.description": {
-    "message": "Der Vorgang zum Löschen eines Chats läuft seit {timestamp, date, short} um {timestamp, time, short} Uhr."
+    "message": "Der Vorgang zum Löschen des Chats läuft seit {timestamp, date, short} um {timestamp, time, short} Uhr.\t"
   },
   "pages.rooms.deletion.in_progress.title": {
     "message": "Löschvorgang läuft"
   },
   "pages.rooms.deletion.scheduled.description": {
-    "message": "Das Löschen des Raums ist für den {timestamp, date, short} um {timestamp, time, short} geplant."
+    "message": "Das Löschen des Chats ist für den {timestamp, date, short} um {timestamp, time, short} Uhr geplant."
   },
   "pages.rooms.deletion.scheduled.title": {
-    "message": "Raumlöschung geplant"
+    "message": "Löschen des Chats geplant"
   },
   "pages.rooms.deletion.success.description": {
-    "message": "Die Aufgabe zum Löschen eines Chats wurde erfolgreich am {timestamp, date, short} um {timestamp, time, short} Uhr abgeschlossen."
+    "message": "Der Vorgang zum Löschen des Chats wurde am {timestamp, date, short} um {timestamp, time, short} Uhr erfolgreich abgeschlossen."
   },
   "pages.rooms.deletion.success.title": {
     "message": "Löschung erfolgreich"
@@ -1068,7 +1080,7 @@
     "message": "Leere Chats"
   },
   "pages.rooms.filters.non_empty_rooms": {
-    "message": "Genutzte Chats"
+    "message": "Nicht leere Chats"
   },
   "pages.rooms.filters.private_rooms": {
     "message": "Private Chats"
@@ -1095,7 +1107,7 @@
     "message": "Eingeschränkt"
   },
   "pages.rooms.search_placeholder": {
-    "message": "Suchen …"
+    "message": "Suchen …"
   },
   "pages.rooms.title": {
     "message": "Chats"
@@ -1104,7 +1116,7 @@
     "message": "Melde dich als <b>{mxid}</b> an, um administrative Aktionen in jedem beliebigen Chat durchzuführen."
   },
   "pages.supervision.disabled_alert.description": {
-    "message": "Diese Funktion ist Bestandteil deiner Subskription. Du kannst einen Administrator bitten, sie zu aktivieren."
+    "message": "Supervision ist in deinem Abonnement enthalten, aber in dieser Bereitstellung nicht aktiviert. In der ESS-Dokumentation erfährst du, wie du es aktivierst."
   },
   "pages.supervision.disabled_alert.title": {
     "message": "Supervision ist derzeit deaktiviert"
@@ -1113,19 +1125,19 @@
     "message": "Dein Browser blockiert das Öffnen von Popup-Fenstern. Bitte stelle sicher, dass Popups von dieser Website zugelassen werden."
   },
   "pages.supervision.errors.cant_open.title": {
-    "message": "Die Supervision-Oberfläche konnte nicht in einem neuen Fenster geöffnet werden."
+    "message": "Die Supervision-Oberfläche konnte nicht in einem neuen Fenster geöffnet werden"
   },
   "pages.supervision.errors.closed.description": {
-    "message": "Supervision konnte nicht geöffnet werden – das Anmeldefenster wurde geschlossen, bevor die Anmeldung abgeschlossen war"
+    "message": "Das Supervision-Fenster wurde geschlossen, bevor die Anmeldung abgeschlossen war. Du kannst es erneut versuchen."
   },
   "pages.supervision.errors.closed.title": {
-    "message": "Das Supervision-Fenster wurde vorzeitig geschlossen"
+    "message": "Supervision-Anmeldung abgebrochen"
   },
   "pages.supervision.errors.generic.title": {
-    "message": "Beim Öffnen von Supervision ist ein unerwarteter Fehler aufgetreten"
+    "message": "Beim Öffnen der Supervision-Oberfläche ist ein unerwarteter Fehler aufgetreten"
   },
   "pages.supervision.launch": {
-    "message": "Supervision Interface öffnen"
+    "message": "Supervision-Oberfläche öffnen"
   },
   "pages.supervision.missing_ui_address.description": {
     "message": "In deiner Bereitstellung ist Supervision aktiviert, Element Web jedoch nicht. Element Web wird für die Supervision-Oberfläche benötigt."
@@ -1149,7 +1161,7 @@
     "message": "Supervision"
   },
   "pages.supervision.unavailable_alert.description": {
-    "message": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsel zu ESS Pro, um sie zu aktivieren."
+    "message": "Diese Funktion ist in ESS Community nicht verfügbar. Wechsle zu ESS Pro, um sie zu aktivieren."
   },
   "pages.supervision.unavailable_alert.title": {
     "message": "Supervision ist eine Funktion von ESS Pro"
@@ -1170,7 +1182,7 @@
     "message": "Gesperrt"
   },
   "pages.users.add_email.button": {
-    "message": "E-Mail hinzufügen"
+    "message": "E-Mail-Adresse hinzufügen"
   },
   "pages.users.add_email.description": {
     "message": "Füge diesem Nutzer eine E-Mail-Adresse hinzu"
@@ -1179,22 +1191,22 @@
     "message": "E-Mail-Adresse konnte nicht hinzugefügt werden"
   },
   "pages.users.add_email.error.email_invalid": {
-    "message": "Ungültige E-Mail Adresse"
+    "message": "Ungültige E-Mail-Adresse"
   },
   "pages.users.add_email.error.email_missing": {
     "message": "Dieses Feld ist ein Pflichtfeld"
   },
   "pages.users.add_email.success": {
-    "message": "E-Mail Adresse hinzugefügt"
+    "message": "E-Mail-Adresse hinzugefügt"
   },
   "pages.users.add_email.title": {
-    "message": "E-Mail hinzufügen"
+    "message": "E-Mail-Adresse hinzufügen"
   },
   "pages.users.add_upstream_link.error": {
-    "message": "Fehler beim Verbinden des Upstream-Kontos"
+    "message": "Verknüpfung mit dem Upstream-Konto konnte nicht hinzugefügt werden"
   },
   "pages.users.add_upstream_link.success": {
-    "message": "Link zum Upstream-Konto hinzugefügt"
+    "message": "Verknüpfung mit dem Upstream-Konto hinzugefügt\t"
   },
   "pages.users.columns.account_status": {
     "message": "Kontostatus"
@@ -1206,10 +1218,10 @@
     "message": "Matrix-ID"
   },
   "pages.users.deactivate_account.alert.description": {
-    "message": "Der Nutzer wird durch diese Aktion automatisch von allen Geräten abgemeldet, alle Zugriffstoken werden entfernt, alle IDs von Drittanbietern werden entfernt und die Kontodaten werden dauerhaft entfernt."
+    "message": "Dadurch wird der Nutzer automatisch von allen Geräten abgemeldet, alle Zugriffstoken und alle IDs von Drittanbietern werden entfernt und die Kontodaten endgültig gelöscht."
   },
   "pages.users.deactivate_account.alert.title": {
-    "message": "Du bist dabei, Nutzerdaten zu entfernen"
+    "message": "Du bist dabei, Nutzerdaten zu löschen"
   },
   "pages.users.deactivate_account.button": {
     "message": "Konto deaktivieren"
@@ -1221,31 +1233,31 @@
     "message": "Konto deaktiviert"
   },
   "pages.users.deactivate_account.title": {
-    "message": "Diesen Nutzer deaktivieren?"
+    "message": "Das Konto dieses Nutzers deaktivieren?"
   },
   "pages.users.delete_email.description": {
     "message": "Soll diese E-Mail-Adresse ({email}) von diesem Nutzer ({mxid}) wirklich entfernt werden?"
   },
   "pages.users.delete_email.error": {
-    "message": "E-Mail Adresse konnte nicht entfernt werden"
+    "message": "E-Mail-Adresse konnte nicht entfernt werden"
   },
   "pages.users.delete_email.success": {
-    "message": "E-Mail Adresse entfernt"
+    "message": "E-Mail-Adresse entfernt"
   },
   "pages.users.delete_email.title": {
-    "message": "E-Mail Adresse entfernen?"
+    "message": "E-Mail-Adresse entfernen?"
   },
   "pages.users.delete_upstream_link.description": {
-    "message": "Soll die Verbindung zwischen diesem Nutzer ({mxid}) mit diesem Upstream-Konto ({subject}) wirklich entfernt werden?"
+    "message": "Soll die Verknüpfung zwischen diesem Nutzer ({mxid}) und diesem Upstream-Konto ({subject}) wirklich entfernt werden?"
   },
   "pages.users.delete_upstream_link.error": {
-    "message": "Upstream-Verbindung konnte nicht entfernt werden"
+    "message": "Upstream-Verknüpfung konnte nicht entfernt werden\t"
   },
   "pages.users.delete_upstream_link.success": {
-    "message": "Upstream-Verbindung entfernt"
+    "message": "Upstream-Verknüpfung entfernt"
   },
   "pages.users.delete_upstream_link.title": {
-    "message": "Verbindung mit dem Upstream-Konto entfernen?"
+    "message": "Verknüpfung mit dem Upstream-Konto entfernen?\t"
   },
   "pages.users.details_label": {
     "message": "Nutzerdetails"
@@ -1281,7 +1293,7 @@
     "message": "Nicht-Gäste (Legacy)"
   },
   "pages.users.lock_account.alert.description": {
-    "message": "Dieser Nutzer wird automatisch auf allen angemeldeten Geräten gesperrt und kann sich erst bei neuen Geräten anmelden, wenn diese entsperrt wurden."
+    "message": "Dieser Nutzer wird automatisch auf allen Geräten gesperrt, auf denen das Konto angemeldet ist, und kann sich erst nach dem Entsperren wieder auf neuen Geräten anmelden."
   },
   "pages.users.lock_account.alert.title": {
     "message": "Der Nutzer kann keine Nachrichten mehr senden oder empfangen"
@@ -1308,7 +1320,7 @@
     "message": "Um einen neuen Nutzer zu {serverName} hinzuzufügen, wähle einen Nutzernamen aus, der Teil der Nutzer-ID sein wird."
   },
   "pages.users.new_user.error_message": {
-    "message": "Fehler beim Anlegen des Nutzers"
+    "message": "Nutzer konnte nicht erstellt werden"
   },
   "pages.users.new_user.invalid_localpart": {
     "message": "Der lokale Teil darf nur Kleinbuchstaben, Zahlen, Punkte, Unterstriche, Bindestriche und Schrägstriche enthalten"
@@ -1323,7 +1335,7 @@
     "message": "Dieses Feld ist ein Pflichtfeld"
   },
   "pages.users.new_user.success_message": {
-    "message": "Nutzer angelegt"
+    "message": "Nutzer erstellt"
   },
   "pages.users.not_found.description": {
     "message": "Der angeforderte Nutzer ({userId}) konnte auf {serverName} nicht gefunden werden."
@@ -1341,7 +1353,7 @@
     "message": "Konto reaktiviert"
   },
   "pages.users.search_placeholder": {
-    "message": "Nutzer suchen …"
+    "message": "Nutzer suchen …"
   },
   "pages.users.set_admin.alert.description": {
     "message": "Der Nutzer kann Nutzerdaten einsehen und Änderungen an Nutzer- und Chat-Berechtigungen vornehmen."
@@ -1386,7 +1398,7 @@
     "message": "Passwort"
   },
   "pages.users.set_password.password_match": {
-    "message": "Passwörter stimmen überein"
+    "message": "Passwörter stimmen überein!"
   },
   "pages.users.set_password.submit": {
     "message": "Neues Passwort festlegen"
@@ -1410,13 +1422,13 @@
     "message": "Konto entsperren"
   },
   "pages.users.unlock_account.error": {
-    "message": "Entsperren des Kontos ist fehlgeschlagen"
+    "message": "Konto konnte nicht entsperrt werden"
   },
   "pages.users.unlock_account.success": {
     "message": "Konto entsperrt"
   },
   "pages.users.user_count": {
-    "message": "{COUNT, plural, zero {Keine Nutzer} one {# Nutzer} other {# Nutzer}}"
+    "message": "{COUNT, plural, =0 {Keine Nutzer} one {# Nutzer} other {# Nutzer}}"
   },
   "product.badge.pro": {
     "message": "Pro"
@@ -1464,7 +1476,7 @@
     "message": "Laden fehlgeschlagen"
   },
   "ui.data_table.loading_more": {
-    "message": "Weitere werden geladen …"
+    "message": "Weitere werden geladen …"
   },
   "ui.destination_status.failing": {
     "message": "Fehlerhaft"
@@ -1509,7 +1521,7 @@
     "message": "Noch nie verwendet"
   },
   "ui.device_status.never_used.tooltip": {
-    "message": "Dieses Gerät wurde noch nicht benutzt."
+    "message": "Dieses Gerät wurde noch nicht verwendet."
   },
   "ui.device_status.recently_used": {
     "message": "Kürzlich verwendet"
@@ -1530,7 +1542,7 @@
     "message": "Spracheinstellungen"
   },
   "ui.language_switcher.description": {
-    "message": "Wähle deine bevorzugte Sprache für die Benutzeroberfläche."
+    "message": "Wähle deine bevorzugte Sprache für die Oberfläche."
   },
   "ui.language_switcher.language_list_label": {
     "message": "Liste der verfügbaren Sprachen"
@@ -1539,12 +1551,12 @@
     "message": "Spracheinstellungen"
   },
   "ui.user_picker.loading_list": {
-    "message": "Wird geladen …"
+    "message": "Wird geladen …"
   },
   "ui.user_picker.no_match": {
     "message": "Keine Übereinstimmung"
   },
   "ui.user_picker.no_match_help": {
-    "message": "Probier einen anderen Suchbegriff. Diese Funktion findet nur aktive Nutzer auf {serverName} unter Verwendung des lokalen Teils."
+    "message": "Versuche es mit einem anderen Suchbegriff. Diese Funktion findet nur aktive Nutzer auf {serverName} anhand des lokalen Teils."
   }
 }
