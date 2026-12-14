@@ -192,7 +192,7 @@
   "errors.oauth": [
     {
       "type": 0,
-      "value": "The homeserver's authentication service returned an error: "
+      "value": "Usługa uwierzytelniania serwera domowego zwróciła błąd: "
     },
     {
       "type": 1,
@@ -202,7 +202,7 @@
   "errors.unauthorized": [
     {
       "type": 0,
-      "value": "Your session is no longer valid"
+      "value": "Twoja sesja straciła ważność"
     }
   ],
   "footer.copyright_notice": [
@@ -1684,6 +1684,38 @@
       "value": "Wystąpił nieoczekiwany błąd."
     }
   ],
+  "pages.invalid_config.document_title": [
+    {
+      "type": 0,
+      "value": "Invalid configuration"
+    }
+  ],
+  "pages.invalid_config.issue": [
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "message"
+    }
+  ],
+  "pages.invalid_config.text": [
+    {
+      "type": 0,
+      "value": "Element Admin can't start until the administrator of this deployment fixes the problems below."
+    }
+  ],
+  "pages.invalid_config.title": [
+    {
+      "type": 0,
+      "value": "The configuration of this deployment is invalid"
+    }
+  ],
   "pages.landing.description": [
     {
       "type": 0,
@@ -1735,13 +1767,13 @@
   "pages.login.session_expired.description": [
     {
       "type": 0,
-      "value": "Sign in again to continue."
+      "value": "Zaloguj się ponownie, aby kontynuować."
     }
   ],
   "pages.login.session_expired.title": [
     {
       "type": 0,
-      "value": "Your session has expired"
+      "value": "Twoja sesja wygasła"
     }
   ],
   "pages.login.title": [
@@ -2730,7 +2762,7 @@
   "pages.rooms.deletion.cancelled.description": [
     {
       "type": 0,
-      "value": "Room deletion task was cancelled on "
+      "value": "Zadanie usunięcia pokoju zostało anulowane dnia "
     },
     {
       "type": 3,
@@ -2739,7 +2771,7 @@
     },
     {
       "type": 0,
-      "value": " at "
+      "value": " o godzinie "
     },
     {
       "type": 4,
@@ -2754,7 +2786,7 @@
   "pages.rooms.deletion.cancelled.title": [
     {
       "type": 0,
-      "value": "Deletion cancelled"
+      "value": "Anulowano usunięcie"
     }
   ],
   "pages.rooms.deletion.failure.description": [

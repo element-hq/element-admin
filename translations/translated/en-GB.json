@@ -569,6 +569,18 @@
   "pages.generic_error.title": {
     "message": "An unexpected error occurred"
   },
+  "pages.invalid_config.document_title": {
+    "message": "Invalid configuration"
+  },
+  "pages.invalid_config.issue": {
+    "message": "{path}: {message}"
+  },
+  "pages.invalid_config.text": {
+    "message": "Element Admin can't start until the administrator of this deployment fixes the problems below."
+  },
+  "pages.invalid_config.title": {
+    "message": "The configuration of this deployment is invalid"
+  },
   "pages.landing.description": {
     "message": "Manage the deployment of the element app for your organisation or community."
   },

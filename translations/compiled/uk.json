@@ -1732,6 +1732,38 @@
       "value": "Сталася неочікувана помилка"
     }
   ],
+  "pages.invalid_config.document_title": [
+    {
+      "type": 0,
+      "value": "Invalid configuration"
+    }
+  ],
+  "pages.invalid_config.issue": [
+    {
+      "type": 1,
+      "value": "path"
+    },
+    {
+      "type": 0,
+      "value": ": "
+    },
+    {
+      "type": 1,
+      "value": "message"
+    }
+  ],
+  "pages.invalid_config.text": [
+    {
+      "type": 0,
+      "value": "Element Admin can't start until the administrator of this deployment fixes the problems below."
+    }
+  ],
+  "pages.invalid_config.title": [
+    {
+      "type": 0,
+      "value": "The configuration of this deployment is invalid"
+    }
+  ],
   "pages.landing.description": [
     {
       "type": 0,
