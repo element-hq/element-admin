@@ -759,6 +759,22 @@
     "description": "Title of the generic error page",
     "message": "An unexpected error occurred"
   },
+  "pages.invalid_config.document_title": {
+    "description": "Title of the browser tab when the configuration of the deployment is invalid",
+    "message": "Invalid configuration"
+  },
+  "pages.invalid_config.issue": {
+    "description": "One problem in the configuration: the configuration key it is about, and the technical (English) explanation",
+    "message": "{path}: {message}"
+  },
+  "pages.invalid_config.text": {
+    "description": "Text of the page shown instead of the app when the configuration injected by the deployment is invalid, followed by the list of problems",
+    "message": "Element Admin can't start until the administrator of this deployment fixes the problems below."
+  },
+  "pages.invalid_config.title": {
+    "description": "Title of the page shown instead of the app when the configuration injected by the deployment is invalid",
+    "message": "The configuration of this deployment is invalid"
+  },
   "pages.landing.description": {
     "description": "On the landing pages, explains what the app does",
     "message": "Manage the deployment of the element app for your organization or community."

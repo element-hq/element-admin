@@ -80,12 +80,12 @@ import {
   defaultUserDevicesSearch,
 } from "@/ui/device-tabs";
 import { computeHumanReadableDateTimeStringFromUtc } from "@/utils/datetime";
-import { getFeaturesStatus, useFeaturesStatus } from "@/utils/features";
+import { useFeatures } from "@/utils/features";
 import { ensureParametersAreUlids } from "@/utils/parameters";
 
 export const Route = createFileRoute("/_console/users/$userId")({
   loader: async ({
-    context: { queryClient, credentials, synapseRoot },
+    context: { queryClient, credentials, synapseRoot, features },
     params,
   }) => {
     ensureParametersAreUlids(params);
@@ -112,17 +112,12 @@ export const Route = createFileRoute("/_console/users/$userId")({
       ...userQuery(credentials.serverName, params.userId),
       staleTime: "static",
     });
-    const featuresPromise = getFeaturesStatus(
-      queryClient,
-      credentials.serverName,
-    );
 
     // The sessions APIs only exist on recent MAS versions, and the two device
     // cards are hidden without them, so don't even ask for the counts there.
     // Keep the parameters in sync with the ones used by the cards themselves,
     // else the query keys diverge and we fetch everything twice.
-    const { devices: hasDevices } = await featuresPromise;
-    const sessionsCountsPromise = hasDevices
+    const sessionsCountsPromise = features.devices
       ? Promise.all([
           queryClient.query({
             ...oauth2SessionsCountQuery(credentials.serverName, {
@@ -1708,7 +1703,7 @@ function RouteComponent() {
 
   // The devices and legacy devices lists (and their counts) don't exist on
   // older MAS versions
-  const { devices: hasDevices } = useFeaturesStatus(credentials.serverName);
+  const { devices: hasDevices } = useFeatures();
 
   const deactivated = user.attributes.deactivated_at !== null;
   const locked = user.attributes.locked_at !== null;

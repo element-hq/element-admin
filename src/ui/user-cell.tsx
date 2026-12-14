@@ -11,6 +11,7 @@ import { oauth2ClientQuery, userQuery } from "@/api/mas";
 import { ClientInfo } from "@/components/client-info";
 import * as Placeholder from "@/components/placeholder";
 import { UserInfo } from "@/components/room-info";
+import { useFeatures } from "@/utils/features";
 
 // Loading and failure envelope for a table cell which resolves an identifier
 // through the API. `ensureNoError` only turns 404s into notFound(), so any
@@ -72,7 +73,13 @@ const ClientCellInner: React.FC<{ serverName: string; clientId: string }> = ({
   const {
     data: { data: client },
   } = useSuspenseQuery(oauth2ClientQuery(serverName, clientId));
-  return <ClientInfo client={client.attributes} />;
+  const { clientLogos } = useFeatures();
+  return (
+    <ClientInfo
+      client={client.attributes}
+      logoUri={clientLogos ? client.attributes.logo_uri : null}
+    />
+  );
 };
 
 // "Logo + name" for an OAuth 2.0 client ID, for use in table rows.

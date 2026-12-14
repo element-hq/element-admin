@@ -248,24 +248,16 @@ export const siteConfigQuery = (serverName: string) =>
 export const versionQuery = (serverName: string) =>
   queryOptions({
     queryKey: ["mas", "version", serverName],
-    queryFn: async ({ client, signal }): Promise<api.Version> => {
-      try {
-        const result = await api.version({
-          ...(await masBaseOptions(client, serverName, signal)),
-        });
-        ensureNoError(result);
-        return result.data;
-      } catch (error) {
-        console.warn(
-          "Version query failed, this is likely because of talking to an older version of MAS, ignoring",
-          error,
-        );
+    queryFn: async ({ client, signal }): Promise<api.Version | null> => {
+      const result = await api.version({
+        ...(await masBaseOptions(client, serverName, signal)),
+      });
 
-        // Fallback to an unknown version, valid semver
-        return {
-          version: "v0.0.0-unknown",
-        };
-      }
+      // MAS versions which predate the version endpoint reply with a 404
+      if (result.response?.status === 404) return null;
+
+      ensureNoError(result);
+      return result.data;
     },
   });
 

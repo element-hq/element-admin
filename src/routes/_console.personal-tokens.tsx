@@ -12,7 +12,12 @@ import {
   useSuspenseInfiniteQuery,
   useSuspenseQuery,
 } from "@tanstack/react-query";
-import { Outlet, createFileRoute, useNavigate } from "@tanstack/react-router";
+import {
+  Outlet,
+  createFileRoute,
+  notFound,
+  useNavigate,
+} from "@tanstack/react-router";
 import {
   createColumnHelper,
   tableFeatures,
@@ -110,6 +115,11 @@ export const Route = createFileRoute("/_console/personal-tokens")({
       ...(search.scope !== undefined && { scope: search.scope.split(" ") }),
     } satisfies PersonalSessionListParameters,
   }),
+
+  beforeLoad: ({ context }) => {
+    if (!context.features.personalTokens) throw notFound();
+  },
+
   loader: async ({
     context: { queryClient, credentials },
     deps: { parameters },

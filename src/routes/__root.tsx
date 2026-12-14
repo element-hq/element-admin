@@ -3,8 +3,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { pacerDevtoolsPlugin } from "@tanstack/react-pacer-devtools";
 import type { QueryClient } from "@tanstack/react-query";
+import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { useLayoutEffect } from "react";
 import { defineMessage, useIntl } from "react-intl";
 
@@ -50,6 +54,15 @@ function RouteComponent() {
     <>
       <title>{formatBreadcrumbs(intl, breadcrumbs)}</title>
       <Outlet />
+
+      <TanStackDevtools
+        eventBusConfig={{ connectToServerBus: true }}
+        plugins={[
+          { name: "TanStack Query", render: <ReactQueryDevtoolsPanel /> },
+          { name: "TanStack Router", render: <TanStackRouterDevtoolsPanel /> },
+          pacerDevtoolsPlugin(),
+        ]}
+      />
     </>
   );
 }

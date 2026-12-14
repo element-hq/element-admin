@@ -285,3 +285,40 @@ test.describe("a detail page's query failing with a non-404", () => {
     await expect(page.getByText(`#general:${SERVER_NAME}`)).toBeHidden();
   });
 });
+
+test.describe("the MAS version failing", () => {
+  test("treats a 404 as a MAS too old to report it", async ({
+    page,
+    network,
+  }) => {
+    network.use(masFailing("/api/admin/v1/version", 404));
+
+    await loginAs(page);
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", heading("Dashboard"))).toBeVisible();
+    await expect(navEntry(page, "Users")).toBeVisible();
+    await expect(navEntry(page, "Devices")).toBeHidden();
+    await expect(navEntry(page, "Personal tokens")).toBeHidden();
+  });
+
+  test("shows the error page on any other failure", async ({
+    page,
+    network,
+  }) => {
+    network.use(
+      masFailing(
+        "/api/admin/v1/version",
+        500,
+        masError("The version is unavailable"),
+      ),
+    );
+
+    await loginAs(page);
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", errorPageTitle)).toBeVisible();
+    await expect(page.getByText("The version is unavailable")).toBeVisible();
+    await expect(page.getByRole("navigation")).toBeHidden();
+  });
+});

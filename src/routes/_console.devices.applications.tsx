@@ -34,6 +34,7 @@ import * as Page from "@/components/page";
 import * as Placeholder from "@/components/placeholder";
 import * as messages from "@/messages";
 import AppFooter from "@/ui/footer";
+import { useFeatures } from "@/utils/features";
 import { useFilters } from "@/utils/filters";
 import { useCurrentChildRoutePath } from "@/utils/routes";
 import { Heading, PendingTab } from "./_console.devices";
@@ -134,6 +135,7 @@ function RouteComponent() {
   const intl = useIntl();
   const from = useCurrentChildRoutePath(Route.id);
   const navigate = useNavigate({ from });
+  const { clientLogos } = useFeatures();
 
   const { data: totalCount } = useQuery({
     ...oauth2ClientsCountQuery(credentials.serverName, parameters),
@@ -189,13 +191,16 @@ function RouteComponent() {
                 resetScroll={false}
                 className="max-w-96"
               >
-                <ClientInfo client={client.attributes} />
+                <ClientInfo
+                  client={client.attributes}
+                  logoUri={clientLogos ? client.attributes.logo_uri : null}
+                />
               </DataTable.RowLink>
             );
           },
         }),
       ]),
-    [intl, search],
+    [intl, search, clientLogos],
   );
 
   const table = useTable({
