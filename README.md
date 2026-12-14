@@ -59,6 +59,8 @@ It can be configured using the following environment variables:
 | `SYNAPSE_API_ROOT` | The URL of the Matrix Client-Server API of `SERVER_NAME`, like `https://matrix.example.com/`. If not set, it is looked up in the server's `/.well-known/matrix/client`. Requires `SERVER_NAME`.     |
 | `MAS_API_ROOT`     | The URL of the Matrix Authentication Service of `SERVER_NAME`, like `https://auth.example.com/`. If not set, it is derived from the authentication metadata Synapse serves. Requires `SERVER_NAME`. |
 
+If any of these values is invalid, Element Admin shows the problems on an error page instead of starting.
+
 A local Docker image can be built from the source code using the following command:
 
 ```bash

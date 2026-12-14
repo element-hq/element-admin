@@ -178,6 +178,39 @@ test.describe("authentication", () => {
   });
 });
 
+test.describe("an invalid injected configuration", () => {
+  test("replaces the app with the list of problems", async ({ page }) => {
+    await injectConfig(page, {
+      serverName: SERVER_NAME,
+      synapseApiRoot: "matrix.example.com",
+    });
+    await page.goto("/login");
+
+    await expect(page.getByRole("main")).toMatchAriaSnapshot(`
+      - img
+      - heading "The configuration of this deployment is invalid" [level=1]
+      - paragraph: Element Admin can't start until the administrator of this deployment fixes the problems below.
+      - list:
+        - listitem:
+          - code: synapseApiRoot
+          - text: ": Invalid URL: Received \\"matrix.example.com\\""
+    `);
+    await expect(page).toHaveTitle("Invalid configuration • Element Admin");
+    await expect(page.getByLabel("Server name")).toBeHidden();
+  });
+
+  test("requires a server name with the API roots", async ({ page }) => {
+    await injectConfig(page, { masApiRoot: "https://mas.example.com/" });
+    await page.goto("/");
+
+    await expect(
+      page.getByText(
+        "serverName: Required when synapseApiRoot or masApiRoot is set",
+      ),
+    ).toBeVisible();
+  });
+});
+
 /** Signs in through the mocked OIDC flow, up to the redirect into the console. */
 const signIn = async (page: Page): Promise<void> => {
   await page.goto("/login");

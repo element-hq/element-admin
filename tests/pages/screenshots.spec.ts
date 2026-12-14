@@ -2,9 +2,14 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 
-import { drawer, heading } from "../helpers";
+import { drawer, heading, injectConfig } from "../helpers";
 import { loginAs } from "../mocks/auth";
-import { DEFAULT_USERS, SYNAPSE_VERSION, userId } from "../mocks/fixtures";
+import {
+  DEFAULT_USERS,
+  SERVER_NAME,
+  SYNAPSE_VERSION,
+  userId,
+} from "../mocks/fixtures";
 import { usersList } from "../mocks/mas";
 import { expect, test } from "../mocks/test";
 
@@ -30,6 +35,20 @@ test("login page", shot, async ({ page }) => {
   await expect(page.getByRole("button", { name: "Get started" })).toBeVisible(
     READY,
   );
+  await expect(page).toHaveScreenshot();
+});
+
+test("invalid configuration page", shot, async ({ page }) => {
+  await injectConfig(page, {
+    serverName: SERVER_NAME,
+    synapseApiRoot: "matrix.example.com",
+  });
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", {
+      name: "The configuration of this deployment is invalid",
+    }),
+  ).toBeVisible(READY);
   await expect(page).toHaveScreenshot();
 });
 

@@ -20,6 +20,12 @@
   border: solid 1px var(--cpd-color-border-critical-subtle);
 }
 
+.issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cpd-space-2x);
+}
+
 .page-heading {
   display: flex;
   flex-direction: column;

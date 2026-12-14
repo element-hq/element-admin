@@ -5,7 +5,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
-import { ALLOWLIST_SUBTITLE, drawer, heading } from "../helpers";
+import { ALLOWLIST_SUBTITLE, drawer, heading, injectConfig } from "../helpers";
 import { loginAs } from "../mocks/auth";
 import {
   ADMINBOT_PASSPHRASE,
@@ -21,10 +21,11 @@ import {
 import { expect, test } from "../mocks/test";
 
 /**
- * Axe scans of the logged-out login page and of every console page. Each scan is
- * guarded by an assertion that the page's own data rendered: the `h1` is inside
- * the pending component, next to an aria-hidden skeleton, so a scan that only
- * waited for the heading would be scanning a skeleton.
+ * Axe scans of the logged-out login page, of the page replacing the app on an
+ * invalid configuration, and of every console page. Each scan is guarded by an
+ * assertion that the page's own data rendered: the `h1` is inside the pending
+ * component, next to an aria-hidden skeleton, so a scan that only waited for
+ * the heading would be scanning a skeleton.
  *
  * Only `[data-floating-ui-portal]` is excluded: compound-web mounts tooltips
  * and menus outside the app tree. A page with open defects asserts the exact
@@ -61,6 +62,21 @@ const scanViolations = async (page: Page): Promise<string[]> => {
 test("finds no violations on the login page", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Get started" })).toBeVisible();
+
+  expect(await scanViolations(page)).toEqual([]);
+});
+
+test("finds no violations on the invalid configuration page", async ({
+  page,
+}) => {
+  await injectConfig(page, { synapseApiRoot: "matrix.example.com" });
+  await page.goto("/");
+  await expect(
+    page.getByRole(
+      "heading",
+      heading("The configuration of this deployment is invalid"),
+    ),
+  ).toBeVisible();
 
   expect(await scanViolations(page)).toEqual([]);
 });

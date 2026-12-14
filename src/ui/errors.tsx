@@ -16,13 +16,17 @@ import {
   SignOutIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 import { Button, InlineSpinner, Text } from "@vector-im/compound-web";
-import { useCallback } from "react";
-import { FormattedMessage } from "react-intl";
+import cx from "classnames";
+import { useCallback, useLayoutEffect } from "react";
+import { defineMessage, FormattedMessage, useIntl } from "react-intl";
+import * as v from "valibot";
 
 import { ButtonLink } from "@/components/link";
+import type { InvalidConfigError } from "@/config";
 import { LocalizedError } from "@/errors";
 import * as messages from "@/messages";
 import { revokeSession, useAuthStore } from "@/stores/auth";
+import { formatBreadcrumbs } from "@/utils/breadcrumbs";
 
 import styles from "./errors.module.css";
 
@@ -200,4 +204,83 @@ function GenericError({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export { GenericError };
+const productTitle = defineMessage({
+  id: "product.title",
+  defaultMessage: "Element Admin",
+  description: "The main name of the admin console",
+});
+
+const invalidConfigTitle = defineMessage({
+  id: "pages.invalid_config.document_title",
+  defaultMessage: "Invalid configuration",
+  description:
+    "Title of the browser tab when the configuration of the deployment is invalid",
+});
+
+/**
+ * Shown in place of the whole app when the injected configuration is invalid.
+ * It renders outside the router, so it sets the document title itself.
+ */
+function InvalidConfig({ error }: { error: InvalidConfigError }) {
+  const intl = useIntl();
+
+  useLayoutEffect(() => {
+    document.querySelector("title[data-temp-title]")?.remove();
+  }, []);
+
+  return (
+    <main className={styles["error-page"]}>
+      <title>
+        {formatBreadcrumbs(intl, [
+          { message: productTitle },
+          { message: invalidConfigTitle },
+        ])}
+      </title>
+
+      <header className={styles["page-heading"]}>
+        <div className={styles["icon"]}>
+          <ErrorIcon />
+        </div>
+
+        <div className={styles["header"]}>
+          <h1 className={styles["title"]}>
+            <FormattedMessage
+              id="pages.invalid_config.title"
+              defaultMessage="The configuration of this deployment is invalid"
+              description="Title of the page shown instead of the app when the configuration injected by the deployment is invalid"
+            />
+          </h1>
+          <p className={styles["text"]}>
+            <FormattedMessage
+              id="pages.invalid_config.text"
+              defaultMessage="Element Admin can't start until the administrator of this deployment fixes the problems below."
+              description="Text of the page shown instead of the app when the configuration injected by the deployment is invalid, followed by the list of problems"
+            />
+          </p>
+        </div>
+      </header>
+
+      <ul className={cx(styles["technical-details"], styles["issues"])}>
+        {error.issues.map((issue, index) => {
+          const path = v.getDotPath(issue);
+          return (
+            <Text as="li" key={index}>
+              {path === null ? (
+                issue.message
+              ) : (
+                <FormattedMessage
+                  id="pages.invalid_config.issue"
+                  defaultMessage="{path}: {message}"
+                  description="One problem in the configuration: the configuration key it is about, and the technical (English) explanation"
+                  values={{ path: <code>{path}</code>, message: issue.message }}
+                />
+              )}
+            </Text>
+          );
+        })}
+      </ul>
+    </main>
+  );
+}
+
+export { GenericError, InvalidConfig };
