@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1.4
-
 # SPDX-FileCopyrightText: Copyright 2025 New Vector Ltd.
 # SPDX-FileCopyrightText: Copyright 2025, 2026 Element Creations Ltd.
 #
