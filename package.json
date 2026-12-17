@@ -44,7 +44,7 @@
     "idb-keyval": "6.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-error-boundary": "6.1.6",
+    "react-error-boundary": "6.1.7",
     "react-hot-toast": "2.6.1",
     "react-intl": "12.2.3",
     "use-broadcast-ts": "2.0.3",
