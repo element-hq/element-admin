@@ -173,8 +173,8 @@ importers:
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource/inter':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 5.3.2
+        version: 5.3.2
       '@formatjs/intl-localematcher':
         specifier: 0.10.4
         version: 0.10.4
@@ -207,7 +207,7 @@ importers:
         version: 11.3.1(@types/react@19.3.3)(react@19.3.1)
       '@vector-im/compound-web':
         specifier: 10.9.0
-        version: 10.9.0(@fontsource/inconsolata@5.3.1)(@fontsource/inter@5.3.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.1(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 10.9.0(@fontsource/inconsolata@5.3.1)(@fontsource/inter@5.3.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.1(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -580,8 +580,8 @@ packages:
   '@fontsource/inconsolata@5.3.1':
     resolution: {integrity: sha512-ofXjWY8M8gH/Q4FqekVEECfo3I+ArSNoav/shIynW0G/1UoyxY7qCdC8uCfQeYNoHZrclHLm8vOkwRG6ThDIMg==}
 
-  '@fontsource/inter@5.3.1':
-    resolution: {integrity: sha512-RaUCOltVCcHt10SO6RK5+93r+TfQkvgqZNetztdxEfEwb/+nLNGrDryDKg3giaDv5w5b9jL3WGFh4PIBUHhRHw==}
+  '@fontsource/inter@5.3.2':
+    resolution: {integrity: sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w==}
 
   '@formatjs/cli-lib@10.6.3':
     resolution: {integrity: sha512-Rchb3F3bN8Qk2qXk1MZgM/ij4fk2ZwR4F8rDeKLwAmle30LUVzoWBuvoxAn4tFDJe6BvaglwNKQ3ka3yeRULmw==}
@@ -4877,7 +4877,7 @@ snapshots:
 
   '@fontsource/inconsolata@5.3.1': {}
 
-  '@fontsource/inter@5.3.1': {}
+  '@fontsource/inter@5.3.2': {}
 
   '@formatjs/cli-lib@10.6.3':
     dependencies:
@@ -6654,12 +6654,12 @@ snapshots:
       '@types/react': 19.3.3
       react: 19.3.1
 
-  '@vector-im/compound-web@10.9.0(@fontsource/inconsolata@5.3.1)(@fontsource/inter@5.3.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.1(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@vector-im/compound-web@10.9.0(@fontsource/inconsolata@5.3.1)(@fontsource/inter@5.3.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vector-im/compound-design-tokens@11.3.1(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fontsource/inconsolata': 5.3.1
-      '@fontsource/inter': 5.3.1
+      '@fontsource/inter': 5.3.2
       '@radix-ui/react-context-menu': 2.3.8(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-dropdown-menu': 2.1.25(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-form': 0.3.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
