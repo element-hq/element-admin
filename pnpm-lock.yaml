@@ -252,14 +252,14 @@ importers:
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.2)
       '@formatjs/cli':
-        specifier: 6.23.3
-        version: 6.23.3
+        specifier: 6.23.4
+        version: 6.23.4
       '@formatjs/icu-messageformat-parser':
         specifier: 3.5.23
         version: 3.5.23
       '@formatjs/unplugin':
-        specifier: 2.0.0
-        version: 2.0.0(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 2.1.0
+        version: 2.1.0(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@hey-api/openapi-ts':
         specifier: 0.0.0-next-20260930190945
         version: 0.0.0-next-20260930190945
@@ -514,6 +514,9 @@ packages:
   '@emnapi/core@2.0.0-beta.3':
     resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
 
+  '@emnapi/core@2.0.0-beta.5':
+    resolution: {integrity: sha512-j/U3gt61ObgCsoGDK9A6BhfgSjQJXXliyUrwha3IS79Sx3RmH4f2vUR88L/YlPc9GoIr8CAL3hZUFEHCaNrt4w==}
+
   '@emnapi/runtime@1.11.2':
     resolution: {integrity: sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==}
 
@@ -525,6 +528,9 @@ packages:
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@emnapi/wasi-threads@2.3.0':
+    resolution: {integrity: sha512-fROxOJj+d7zgWn3oX53EV7ivZoHXQh6JxmtKKp5WmbiymusFC9aZSEujS1LjHHgxxCwxLhGn2Mtb+KknBq1ICw==}
 
   '@eslint-community/eslint-utils@4.10.1':
     resolution: {integrity: sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==}
@@ -583,8 +589,8 @@ packages:
   '@fontsource/inter@5.3.1':
     resolution: {integrity: sha512-RaUCOltVCcHt10SO6RK5+93r+TfQkvgqZNetztdxEfEwb/+nLNGrDryDKg3giaDv5w5b9jL3WGFh4PIBUHhRHw==}
 
-  '@formatjs/cli-lib@10.6.3':
-    resolution: {integrity: sha512-Rchb3F3bN8Qk2qXk1MZgM/ij4fk2ZwR4F8rDeKLwAmle30LUVzoWBuvoxAn4tFDJe6BvaglwNKQ3ka3yeRULmw==}
+  '@formatjs/cli-lib@10.6.4':
+    resolution: {integrity: sha512-NdrGWTX0acqoIP4RI4CNMoB0k2ZimnW5SxBn9eRb/4bz4YfHuhp4LuqPJwWFwLlhET1Ft2u6P7aaRnihULmwQw==}
     engines: {node: '>= 22.12.0'}
     peerDependencies:
       '@glimmer/env': '*'
@@ -662,8 +668,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@formatjs/cli@6.23.3':
-    resolution: {integrity: sha512-T6c1DcsQQPxCXk6YMhLdX047lgNd+8vHWScFRixjSO+2MHOnutfu/p2qhuMLILph7xVNVm6CDmKFMZRm+lCA6g==}
+  '@formatjs/cli@6.23.4':
+    resolution: {integrity: sha512-h9oBqBaDS3FFOJ5pCj6+IWTKJco8RpxrFdXv5Gv+qAbLsvxfj8iikmrAlfs/5+9PtwBLbaWH/cdpjeMoeyTqCA==}
     engines: {node: '>= 20.12.0'}
     hasBin: true
     peerDependencies:
@@ -714,8 +720,8 @@ packages:
       ts-jest:
         optional: true
 
-  '@formatjs/unplugin@2.0.0':
-    resolution: {integrity: sha512-/W4/xVXY2EVL+75+JzMrEGSH3///G4dYxqHPKvf+TBW518U44fmYpUuaskbsjQUkITY5DZ8uoTRwTnCQ+lrwWQ==}
+  '@formatjs/unplugin@2.1.0':
+    resolution: {integrity: sha512-ryo4plQDt52VQtodDgcogMye0bfOJ9owRuAbNP9GdvuMKGE6zi809GU/nZYkEnFkiZCPVClzOteO3w8Q78J3+A==}
     peerDependencies:
       '@rspack/core': '>=1'
       esbuild: '>=0.17'
@@ -4801,6 +4807,12 @@ snapshots:
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
       tslib: 2.8.1
+    optional: true
+
+  '@emnapi/core@2.0.0-beta.5':
+    dependencies:
+      '@emnapi/wasi-threads': 2.3.0
+      tslib: 2.8.1
 
   '@emnapi/runtime@1.11.2':
     dependencies:
@@ -4817,6 +4829,11 @@ snapshots:
     optional: true
 
   '@emnapi/wasi-threads@2.2.0':
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
+  '@emnapi/wasi-threads@2.3.0':
     dependencies:
       tslib: 2.8.1
 
@@ -4879,11 +4896,11 @@ snapshots:
 
   '@fontsource/inter@5.3.1': {}
 
-  '@formatjs/cli-lib@10.6.3':
+  '@formatjs/cli-lib@10.6.4':
     dependencies:
       '@babel/types': 8.0.10
       '@bazel/runfiles': 6.5.0
-      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/core': 2.0.0-beta.5
       '@emnapi/runtime': 2.0.0-beta.3
       '@formatjs/icu-messageformat-parser': 3.5.23
       '@types/fs-extra': 11.0.4
@@ -4931,9 +4948,9 @@ snapshots:
   '@formatjs/cli-native-win32-x64@1.1.43':
     optional: true
 
-  '@formatjs/cli@6.23.3':
+  '@formatjs/cli@6.23.4':
     dependencies:
-      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/core': 2.0.0-beta.5
       '@emnapi/runtime': 2.0.0-beta.3
     optionalDependencies:
       '@formatjs/cli-native-darwin-arm64': 1.1.42
@@ -4972,10 +4989,10 @@ snapshots:
       json-stable-stringify: 1.3.0
       typescript: 7.0.2
 
-  '@formatjs/unplugin@2.0.0(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+  '@formatjs/unplugin@2.1.0(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@bazel/runfiles': 6.5.0
-      '@formatjs/cli-lib': 10.6.3
+      '@formatjs/cli-lib': 10.6.4
       '@formatjs/icu-messageformat-parser': 3.5.23
       '@formatjs/ts-transformer': 4.5.3
       '@types/node': 26.6.12
