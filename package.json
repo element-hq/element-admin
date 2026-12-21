@@ -83,7 +83,7 @@
     "knip": "6.55.0",
     "msw": "3.0.10",
     "oxc-transform-react": "^0.156.0",
-    "oxfmt": "0.82.0",
+    "oxfmt": "0.83.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "stylelint": "17.16.0",
