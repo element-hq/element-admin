@@ -227,8 +227,8 @@ importers:
         specifier: 2.6.1
         version: 2.6.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-intl:
-        specifier: 12.2.3
-        version: 12.2.3(@types/react@19.3.3)(react@19.3.1)
+        specifier: 12.2.4
+        version: 12.2.4(@types/react@19.3.3)(react@19.3.1)
       use-broadcast-ts:
         specifier: 2.0.3
         version: 2.0.3(@types/react@19.3.3)(use-sync-external-store@1.7.0(react@19.3.1))
@@ -252,14 +252,14 @@ importers:
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.2)
       '@formatjs/cli':
-        specifier: 6.23.3
-        version: 6.23.3
+        specifier: 6.24.0
+        version: 6.24.0
       '@formatjs/icu-messageformat-parser':
         specifier: 3.5.23
         version: 3.5.23
       '@formatjs/unplugin':
-        specifier: 2.0.0
-        version: 2.0.0(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 2.1.5
+        version: 2.1.5(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@hey-api/openapi-ts':
         specifier: 0.0.0-next-20260930190945
         version: 0.0.0-next-20260930190945
@@ -321,8 +321,8 @@ importers:
         specifier: 6.3.1
         version: 6.3.1(oxc-transform-react@0.156.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       eslint-plugin-formatjs:
-        specifier: 8.5.0
-        version: 8.5.0(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))
+        specifier: 8.6.0
+        version: 8.6.0(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))
       knip:
         specifier: 6.55.0
         version: 6.55.0
@@ -409,17 +409,9 @@ packages:
     resolution: {integrity: sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/helper-string-parser@8.0.8':
-    resolution: {integrity: sha512-fVM+gSuKbdv9cpmyRNh5EvsDHUZCdxQH3FdnFKSkNYHpbsn95bbrxm+ES3MVeQjcqwi2O5ur/DjLfmTQaO60ng==}
-    engines: {node: ^22.18.0 || >=24.11.0}
-
   '@babel/helper-validator-identifier@7.29.7':
     resolution: {integrity: sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg==}
     engines: {node: '>=6.9.0'}
-
-  '@babel/helper-validator-identifier@8.0.6':
-    resolution: {integrity: sha512-HYx0YmuchRxRSpnjvcNffnPS8DCauKNmnumIuHG3jnQAVewRA7kfJGwF13ayEpSZs7s4R/oBH4eppuXcAQd5JQ==}
-    engines: {node: ^22.18.0 || >=24.11.0}
 
   '@babel/helper-validator-option@7.29.7':
     resolution: {integrity: sha512-N9ZErrD+yW5geCDtBqnOoxmR8+tNKiGuxKlDpuJxfsqpa2dFcexaziGAE/qoHLiDDreVNMupxGmSoNlyvsA3gw==}
@@ -445,10 +437,6 @@ packages:
   '@babel/types@7.29.8':
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
-
-  '@babel/types@8.0.10':
-    resolution: {integrity: sha512-KV8Y+teoRsmXeEPS4sCJY1kwV+hcPzHP1qQqgCxrjKOehLdBaxpsFBfoJ8MXWFV80y6Jw56+TM95wR0Per8dYw==}
-    engines: {node: ^22.18.0 || >=24.11.0}
 
   '@bazel/runfiles@6.5.0':
     resolution: {integrity: sha512-RzahvqTkfpY2jsDxo8YItPX+/iZ6hbiikw1YhE0bA9EKBR5Og8Pa6FHn9PO9M0zaXRVsr0GFQLKbB/0rzy9SzA==}
@@ -514,17 +502,26 @@ packages:
   '@emnapi/core@2.0.0-beta.3':
     resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
 
+  '@emnapi/core@2.0.0-beta.6':
+    resolution: {integrity: sha512-gy6sVz/5Zd8ng/46NqnYvef/vGK36Xl4u42VikNBXC2w+T2ISp8x2yRG7yhSEMKTAlAcih3wv4CttlRV8Mg3LA==}
+
   '@emnapi/runtime@1.11.2':
     resolution: {integrity: sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==}
 
   '@emnapi/runtime@2.0.0-beta.3':
     resolution: {integrity: sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ==}
 
+  '@emnapi/runtime@2.0.0-beta.6':
+    resolution: {integrity: sha512-V2j0kebemt51/qkCE7vG9O+XERr8PGKExGEV1JiaCyF/l03+8hAD22gxZkb1YfOQmfcJnrg2WresbRIx3M+TiA==}
+
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@emnapi/wasi-threads@2.3.0':
+    resolution: {integrity: sha512-fROxOJj+d7zgWn3oX53EV7ivZoHXQh6JxmtKKp5WmbiymusFC9aZSEujS1LjHHgxxCwxLhGn2Mtb+KknBq1ICw==}
 
   '@eslint-community/eslint-utils@4.10.1':
     resolution: {integrity: sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==}
@@ -583,112 +580,63 @@ packages:
   '@fontsource/inter@5.3.1':
     resolution: {integrity: sha512-RaUCOltVCcHt10SO6RK5+93r+TfQkvgqZNetztdxEfEwb/+nLNGrDryDKg3giaDv5w5b9jL3WGFh4PIBUHhRHw==}
 
-  '@formatjs/cli-lib@10.6.3':
-    resolution: {integrity: sha512-Rchb3F3bN8Qk2qXk1MZgM/ij4fk2ZwR4F8rDeKLwAmle30LUVzoWBuvoxAn4tFDJe6BvaglwNKQ3ka3yeRULmw==}
+  '@formatjs/cli-lib@10.7.0':
+    resolution: {integrity: sha512-k3/aiWgw0z4LdjNvKsAOSu6btxh2zWBnrzJKFZR6+gDJ0Xf2vnlfjUvqTCoq7+vQp1YG2vDx4wsPWm8WtmHgwA==}
     engines: {node: '>= 22.12.0'}
-    peerDependencies:
-      '@glimmer/env': '*'
-      '@glimmer/reference': '*'
-      '@glimmer/syntax': ^0.84.3 || ^0.95.0 || ^0.97.0
-      '@glimmer/validator': '*'
-      '@vue/compiler-core': '3'
-      content-tag: '4'
-      svelte: '5'
-      vue: '3'
-    peerDependenciesMeta:
-      '@glimmer/env':
-        optional: true
-      '@glimmer/reference':
-        optional: true
-      '@glimmer/syntax':
-        optional: true
-      '@glimmer/validator':
-        optional: true
-      '@vue/compiler-core':
-        optional: true
-      content-tag:
-        optional: true
-      svelte:
-        optional: true
-      vue:
-        optional: true
 
-  '@formatjs/cli-native-darwin-arm64@1.1.42':
-    resolution: {integrity: sha512-XJNUiMGcvLJoKUvzuscdyLea7TQEYIliYrliRGQ9G2Uyl+gArmxgnc2j1rOAyzctJVqEud2F3FXrCLFh6Gr+xw==}
+  '@formatjs/cli-native-darwin-arm64@1.1.47':
+    resolution: {integrity: sha512-v1xFn/2BmWZPwr5W3xkb+Zr5aci1vs7j6hcSpL4llIu+XODas/1smtjE1xNV/LxlmEccVTUGrz98JUGWt2bufQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@formatjs/cli-native-darwin-x64@1.1.10':
-    resolution: {integrity: sha512-iKA+AHeiPnb2quWN+QlMk8qu/BVfw3RtMXYTIQhpeKNfYvKyjubnJY7SbTzqor6t/1RQMxRCdTpNv6wn6TAlcg==}
+  '@formatjs/cli-native-darwin-x64@1.1.15':
+    resolution: {integrity: sha512-rKtFBmp6RRwx8tlkVnG/ZEXm0iQU/ocGeIQprlQFifbOpr2ggozfTd6bMSOUKMOLm4TTv5gNWw8aysfoRRW7XQ==}
     cpu: [x64]
     os: [darwin]
 
-  '@formatjs/cli-native-freebsd-x64@1.1.3':
-    resolution: {integrity: sha512-kx+W62qUmN1QQ7JaeTw/b3QxNMn77326VrrQC1uBkMJEEgL+KPOM1V5mAM+fKbsyfhDUe8pvSSXQJdZMjawo6Q==}
+  '@formatjs/cli-native-freebsd-x64@1.1.8':
+    resolution: {integrity: sha512-iqwgRk6GJAlAfk+ra8pU5LmL5zZkntSCDK38QN+4DyCN++USXjY+igOwzikGEQbuxCZBWgrhwNp5PacVp2VyEQ==}
     cpu: [x64]
     os: [freebsd]
 
-  '@formatjs/cli-native-linux-arm64-musl@1.0.40':
-    resolution: {integrity: sha512-3U24KLE6Ycpz9frNTomP2f+B24Sht4SU7yxj/FWGC4GSmdfhnrasNWAsPpa4wrNyG41XT2K58cBgKuNk1a4w4w==}
+  '@formatjs/cli-native-linux-arm64-musl@1.0.45':
+    resolution: {integrity: sha512-t2NVj3CunvESufirZ+H1058KrSsgcXPBvcvmWiKPBQE0RSjRl8/xRpc/h4SSp2ZrPqsJR8fZr4grFmJvrJl7fg==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@formatjs/cli-native-linux-arm64@1.2.42':
-    resolution: {integrity: sha512-KZfMHQ8316EcwUkXYXcXTxQcEItZD9CRpjuJ70H7u4xTgfXqhRqeLTge0s8nA8GO6AJrBrGLCkAMjWGEIqMqKg==}
+  '@formatjs/cli-native-linux-arm64@1.2.47':
+    resolution: {integrity: sha512-hEGo4hwWpDtCe6x3O1dpBYJZ1kK7sCAvDrNLra6buRNXm805Oa35uPUS2DALdbp5W2Uirw6JHG4HnvUmLWFAng==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@formatjs/cli-native-linux-x64-musl@1.0.40':
-    resolution: {integrity: sha512-kQB13CeR4zBA9yPDNL+IBwHPDDvMJJiTKyhUdwSSzS7Z0G2SouQ9THZ6ljCE66bWYXZUHD6Aaws8qsSk7YeBIQ==}
+  '@formatjs/cli-native-linux-x64-musl@1.0.45':
+    resolution: {integrity: sha512-u7cEDdaaR0E0stfEEw9xKVGhDx3vP3IJ+YUlSuFUdv04bWZW0lsQlBitSWWLp1I9d8FzRqOgAd9Dd0881FBtjA==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@formatjs/cli-native-linux-x64@1.1.42':
-    resolution: {integrity: sha512-VJBz8E4ujyaEfwTZHioFqUGst6I2EfrnGyjS7olM1SNbWZmG5FdYu6a+47FIrh/9dDg/IJC8Aj0tdvguRGNM7Q==}
+  '@formatjs/cli-native-linux-x64@1.1.47':
+    resolution: {integrity: sha512-Y43LrYEutE7lhbB9HBQbj9hIVeqA+Ox01BR+CpDunHQsT9E+BuJOEaAXbaLrYIEaoG9xEQUEXD/tKX/S5xvt+Q==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@formatjs/cli-native-win32-arm64@1.1.10':
-    resolution: {integrity: sha512-gF/2mVhSnJw+gx0w0uA2lKJG0x3V7nOunoimaDCnSjssgP3X4txzGvXElCSoodUSn4P3zX6TP9LlM++LbZ0ktw==}
+  '@formatjs/cli-native-win32-arm64@1.1.15':
+    resolution: {integrity: sha512-wc1oxjvV29/vCnQTdLq8NdSGBd8UxHF3RoM+40S0Trlgf8LNL/ZY33MarkZuee1aWeiUrNrgq/S0TFtsoSx1hA==}
     cpu: [arm64]
     os: [win32]
 
-  '@formatjs/cli-native-win32-x64@1.1.43':
-    resolution: {integrity: sha512-vc+A2q6IL4FhVrKflt6kV0oiEKJkxhcxDNCa1pf81lVZ0+hcstEp+JN4/vCefEZpuHZEu1kmtGiEL+xfZE/asg==}
+  '@formatjs/cli-native-win32-x64@1.1.48':
+    resolution: {integrity: sha512-UQYwwgRdff2UHvw6JXEQkz1eTj0cz0a0/E+31fyMQeDd+n8M9FYQNziDswWBE1BVFHOtoHU+n5v/Lez3lnZJhQ==}
     cpu: [x64]
     os: [win32]
 
-  '@formatjs/cli@6.23.3':
-    resolution: {integrity: sha512-T6c1DcsQQPxCXk6YMhLdX047lgNd+8vHWScFRixjSO+2MHOnutfu/p2qhuMLILph7xVNVm6CDmKFMZRm+lCA6g==}
+  '@formatjs/cli@6.24.0':
+    resolution: {integrity: sha512-Q8FoE0kaccJXWiKkMuXLiR9vrkjour6cM7ss3v7Ja6jPGNXGxREuGoKUg+EX+k9fSOnLH1WD7+buTF8eMO9wmw==}
     engines: {node: '>= 20.12.0'}
     hasBin: true
-    peerDependencies:
-      '@glimmer/env': '*'
-      '@glimmer/reference': '*'
-      '@glimmer/syntax': ^0.84.3 || ^0.95.0 || ^0.97.0
-      '@glimmer/validator': '*'
-      '@vue/compiler-core': '3'
-      content-tag: '4'
-      vue: '3'
-    peerDependenciesMeta:
-      '@glimmer/env':
-        optional: true
-      '@glimmer/reference':
-        optional: true
-      '@glimmer/syntax':
-        optional: true
-      '@glimmer/validator':
-        optional: true
-      '@vue/compiler-core':
-        optional: true
-      content-tag:
-        optional: true
-      vue:
-        optional: true
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -702,8 +650,8 @@ packages:
   '@formatjs/intl-localematcher@0.10.4':
     resolution: {integrity: sha512-G8uaHxciSKWiKRuBsB/kXd1401ZFXn9OB6N6wXH831b5ffJAnTUOH0dNOvPbMojAntwzvIohGoB8Av+D/yiB+A==}
 
-  '@formatjs/intl@6.2.1':
-    resolution: {integrity: sha512-ONOk8qLnUD0NOlWj6uSNEjeq/Ta9rJ6Z4LytoZMh2ILqXeCtlWGExgc5pYiLZ37kCBKkm3Pr365nz9Lmnhq7AQ==}
+  '@formatjs/intl@6.2.2':
+    resolution: {integrity: sha512-ZWewwBd+9gEnRr14FJ6JQmt7eg09XpGSbBQffVfVmsvFrh3vuk0STnLm8cg11YNOSJIPUsnbwCV7tD3o3ehbTQ==}
 
   '@formatjs/ts-transformer@4.5.3':
     resolution: {integrity: sha512-QaxIG1ycc3CG4TNNJenmuqm1KRdLBCdw+cXo9YzaJKNbBeKXuwTm3NbI2EjtF/MBYznnb5lJGb4+txbgaKqpzA==}
@@ -714,8 +662,8 @@ packages:
       ts-jest:
         optional: true
 
-  '@formatjs/unplugin@2.0.0':
-    resolution: {integrity: sha512-/W4/xVXY2EVL+75+JzMrEGSH3///G4dYxqHPKvf+TBW518U44fmYpUuaskbsjQUkITY5DZ8uoTRwTnCQ+lrwWQ==}
+  '@formatjs/unplugin@2.1.5':
+    resolution: {integrity: sha512-qgPmkvqGlXI9VGXumyelFyhZxpo4LeWvetXl9ST59rXOAtc8l3NIRg/uqHro3i/4VbwvNiEJK5+aDhaVDHrJ9A==}
     peerDependencies:
       '@rspack/core': '>=1'
       esbuild: '>=0.17'
@@ -2620,14 +2568,8 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/fs-extra@11.0.4':
-    resolution: {integrity: sha512-yTbItCNreRooED33qjunPthRcSjERP1r4MqCZc7wv0u2sUkzTFp45tgUfS5+r7FrZPdmCCNflLhVSP/o+SemsQ==}
-
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
-
-  '@types/jsonfile@6.1.4':
-    resolution: {integrity: sha512-D5qGUYwjvnNNextdU59/+fI+spnwtTFmyQP0h+PfIOSkNfpU6AOICUOkm4i0OnSk+NyjdPJrxCDro0sJsWlRpQ==}
 
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
@@ -2900,10 +2842,6 @@ packages:
     resolution: {integrity: sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==}
     engines: {node: '>=10'}
 
-  array-find-index@1.0.2:
-    resolution: {integrity: sha512-M1HQyIXcBGtVywBt8WVdim+lrNaK7VHp99Qt5pSNziXznKHViIBbXWtfRTpEFpF/c4FdfxNAsCCwPp5phBYJtw==}
-    engines: {node: '>=0.10.0'}
-
   astral-regex@2.0.0:
     resolution: {integrity: sha512-Z7tMw1ytTXt5jqMcOP+OQteU1VuNK9Y02uuJtKQ1Sv69jXQKKg5cibLwGJow8yzZP+eAc18EmLGPal0bp36rvQ==}
     engines: {node: '>=8'}
@@ -3063,10 +3001,6 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
-  currently-unhandled@0.4.1:
-    resolution: {integrity: sha512-/fITjgjGU50vjQ4FH6eUoYu+iUoUKIXws2hL15JJpIR+BbTxaXQsMuuyjtNh2WqsSBS5nsaZHFsFecyw5CCAng==}
-    engines: {node: '>=0.10.0'}
-
   dayjs@1.11.23:
     resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
 
@@ -3166,8 +3100,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-plugin-formatjs@8.5.0:
-    resolution: {integrity: sha512-F1t82y9hoHUzxQH1vTbyufkmoT5cp4mH79UhcDNTACA4JAjljx/5xLvhi8HGnRQLAiODI7k5OUJWLNgkZjk9Ug==}
+  eslint-plugin-formatjs@8.6.0:
+    resolution: {integrity: sha512-QghFb8dSRGAI2k4yWYD3+pM6j0kQtW9imiLWCdAAV25g4F5ZK4fufpyRNR5ef57l2uMRc4qZ16YlJWH3OOeLsg==}
     peerDependencies:
       eslint: 9 || 10
 
@@ -3281,10 +3215,6 @@ packages:
     resolution: {integrity: sha512-jGtjZLVw6OXvfwqxrxYBc+x+CxmOcMT/KjZagmkrYCQTEtQxJPablRqZPFSNq75drNsHsadjb1djIsE9KE705w==}
     engines: {node: ^20.12.0 || >=22}
     hasBin: true
-
-  fs-extra@11.4.1:
-    resolution: {integrity: sha512-KYAb4c9BJQI6QqGKthV68OHe0badztdXJWKo0WtBA9IuCFPTKvE5ZdUBglP833aMjhaSPNO4A5j/EkzZtGlKjA==}
-    engines: {node: '>=14.14'}
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -3424,8 +3354,8 @@ packages:
   ini@1.3.8:
     resolution: {integrity: sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==}
 
-  intl-messageformat@12.2.1:
-    resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
+  intl-messageformat@12.2.2:
+    resolution: {integrity: sha512-tDkCDsIeW9iuvFeowjsbwmGZbYUbnqVkanDlgkzUZl1H5Um7Tp7OJEHNeUpW5MQo5MxEM2XzPt8IZJ5TFv47YQ==}
 
   is-arrayish@0.2.1:
     resolution: {integrity: sha512-zz06S8t0ozoDXMG+ube26zeCTNXcKIPJZJi8hBrF4idCLms4CG9QtK7qBl1boi5ODzFpjswb5JPmHCbMpjaYzg==}
@@ -3524,9 +3454,6 @@ packages:
     resolution: {integrity: sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==}
     engines: {node: '>=6'}
     hasBin: true
-
-  jsonfile@6.2.1:
-    resolution: {integrity: sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==}
 
   jsonify@0.0.1:
     resolution: {integrity: sha512-2/Ki0GcmuqSrgFyelQq9M05y7PS0mEwuIzrf3f1fPqkVDVRvZrPZtVSMHxdgo8Aq0sxAOb/cr2aqqA3LeWHVPg==}
@@ -3633,10 +3560,6 @@ packages:
 
   lodash.truncate@4.4.2:
     resolution: {integrity: sha512-jttmRe7bRse52OsWIMDLaXxWqRAmtIUccAQ3garviCqJjafXOfNMO0yMfNpdD6zbGaTU0P5Nz7e7gAT6cKmJRw==}
-
-  loud-rejection@2.2.0:
-    resolution: {integrity: sha512-S0FayMXku80toa5sZ6Ro4C+s+EtFDCsyJNG/AzFMfX3AxD5Si4dZsgzm/kKnbOxHl5Cv8jBlno8+3XYIh2pNjQ==}
-    engines: {node: '>=8'}
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
@@ -4058,8 +3981,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  react-intl@12.2.3:
-    resolution: {integrity: sha512-I/92NzqT4xrBe78r/cRfAjYnaMMI76bI9vriMu3ZOFQUg32bttsQKvbQHuu4cJ7xWK60WAngv/irnx5boDTA3g==}
+  react-intl@12.2.4:
+    resolution: {integrity: sha512-H/OAOsYBVwSGcQjJ9QfLy8CRPaj5BgT4kQWdtTqIiBagUhqqDGA0JrhUnRB/dGwT03cqVaRJFfRBxbiIeXA0Ow==}
     peerDependencies:
       '@types/react': '>=18.0.0'
       react: '>=18.0.0'
@@ -4182,9 +4105,6 @@ packages:
   shell-quote@1.12.0:
     resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
     engines: {node: '>= 0.4'}
-
-  signal-exit@3.0.7:
-    resolution: {integrity: sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==}
 
   signal-exit@4.1.0:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
@@ -4375,10 +4295,6 @@ packages:
   unicorn-magic@0.4.1:
     resolution: {integrity: sha512-lzlXPoVB0Uy/FvTaUgX39RbixYiSKoc3JSoSf01+0c2B6FR3qdYIPN7Qjo/AV7n6sqLCk0509cT3LRj1oSZ1+A==}
     engines: {node: '>=20'}
-
-  universalify@2.0.1:
-    resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
-    engines: {node: '>= 10.0.0'}
 
   unplugin@3.7.0:
     resolution: {integrity: sha512-GrM2uq3DQo3hvLU2FjeYhooJ8BY9N6j1Fbzgx7Pta3VVJevsD3VP4dPjZkZOS0mLvN8w9zzr9OlP+31bSMyuLw==}
@@ -4699,11 +4615,7 @@ snapshots:
 
   '@babel/helper-string-parser@7.29.7': {}
 
-  '@babel/helper-string-parser@8.0.8': {}
-
   '@babel/helper-validator-identifier@7.29.7': {}
-
-  '@babel/helper-validator-identifier@8.0.6': {}
 
   '@babel/helper-validator-option@7.29.7': {}
 
@@ -4738,11 +4650,6 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
-
-  '@babel/types@8.0.10':
-    dependencies:
-      '@babel/helper-string-parser': 8.0.8
-      '@babel/helper-validator-identifier': 8.0.6
 
   '@bazel/runfiles@6.5.0': {}
 
@@ -4801,6 +4708,12 @@ snapshots:
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
       tslib: 2.8.1
+    optional: true
+
+  '@emnapi/core@2.0.0-beta.6':
+    dependencies:
+      '@emnapi/wasi-threads': 2.3.0
+      tslib: 2.8.1
 
   '@emnapi/runtime@1.11.2':
     dependencies:
@@ -4810,6 +4723,11 @@ snapshots:
   '@emnapi/runtime@2.0.0-beta.3':
     dependencies:
       tslib: 2.8.1
+    optional: true
+
+  '@emnapi/runtime@2.0.0-beta.6':
+    dependencies:
+      tslib: 2.8.1
 
   '@emnapi/wasi-threads@1.2.2':
     dependencies:
@@ -4817,6 +4735,11 @@ snapshots:
     optional: true
 
   '@emnapi/wasi-threads@2.2.0':
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
+  '@emnapi/wasi-threads@2.3.0':
     dependencies:
       tslib: 2.8.1
 
@@ -4879,72 +4802,67 @@ snapshots:
 
   '@fontsource/inter@5.3.1': {}
 
-  '@formatjs/cli-lib@10.6.3':
+  '@formatjs/cli-lib@10.7.0':
     dependencies:
-      '@babel/types': 8.0.10
       '@bazel/runfiles': 6.5.0
-      '@emnapi/core': 2.0.0-beta.3
-      '@emnapi/runtime': 2.0.0-beta.3
-      '@formatjs/icu-messageformat-parser': 3.5.23
-      '@types/fs-extra': 11.0.4
+      '@emnapi/core': 2.0.0-beta.6
+      '@emnapi/runtime': 2.0.0-beta.6
       '@types/node': 26.6.12
       commander: 15.0.0
       fast-glob: 3.3.3
-      fs-extra: 11.4.1
       json-stable-stringify: 1.3.0
-      loud-rejection: 2.2.0
     optionalDependencies:
-      '@formatjs/cli-native-darwin-arm64': 1.1.42
-      '@formatjs/cli-native-darwin-x64': 1.1.10
-      '@formatjs/cli-native-freebsd-x64': 1.1.3
-      '@formatjs/cli-native-linux-arm64': 1.2.42
-      '@formatjs/cli-native-linux-arm64-musl': 1.0.40
-      '@formatjs/cli-native-linux-x64': 1.1.42
-      '@formatjs/cli-native-linux-x64-musl': 1.0.40
-      '@formatjs/cli-native-win32-arm64': 1.1.10
-      '@formatjs/cli-native-win32-x64': 1.1.43
+      '@formatjs/cli-native-darwin-arm64': 1.1.47
+      '@formatjs/cli-native-darwin-x64': 1.1.15
+      '@formatjs/cli-native-freebsd-x64': 1.1.8
+      '@formatjs/cli-native-linux-arm64': 1.2.47
+      '@formatjs/cli-native-linux-arm64-musl': 1.0.45
+      '@formatjs/cli-native-linux-x64': 1.1.47
+      '@formatjs/cli-native-linux-x64-musl': 1.0.45
+      '@formatjs/cli-native-win32-arm64': 1.1.15
+      '@formatjs/cli-native-win32-x64': 1.1.48
 
-  '@formatjs/cli-native-darwin-arm64@1.1.42':
+  '@formatjs/cli-native-darwin-arm64@1.1.47':
     optional: true
 
-  '@formatjs/cli-native-darwin-x64@1.1.10':
+  '@formatjs/cli-native-darwin-x64@1.1.15':
     optional: true
 
-  '@formatjs/cli-native-freebsd-x64@1.1.3':
+  '@formatjs/cli-native-freebsd-x64@1.1.8':
     optional: true
 
-  '@formatjs/cli-native-linux-arm64-musl@1.0.40':
+  '@formatjs/cli-native-linux-arm64-musl@1.0.45':
     optional: true
 
-  '@formatjs/cli-native-linux-arm64@1.2.42':
+  '@formatjs/cli-native-linux-arm64@1.2.47':
     optional: true
 
-  '@formatjs/cli-native-linux-x64-musl@1.0.40':
+  '@formatjs/cli-native-linux-x64-musl@1.0.45':
     optional: true
 
-  '@formatjs/cli-native-linux-x64@1.1.42':
+  '@formatjs/cli-native-linux-x64@1.1.47':
     optional: true
 
-  '@formatjs/cli-native-win32-arm64@1.1.10':
+  '@formatjs/cli-native-win32-arm64@1.1.15':
     optional: true
 
-  '@formatjs/cli-native-win32-x64@1.1.43':
+  '@formatjs/cli-native-win32-x64@1.1.48':
     optional: true
 
-  '@formatjs/cli@6.23.3':
+  '@formatjs/cli@6.24.0':
     dependencies:
-      '@emnapi/core': 2.0.0-beta.3
-      '@emnapi/runtime': 2.0.0-beta.3
+      '@emnapi/core': 2.0.0-beta.6
+      '@emnapi/runtime': 2.0.0-beta.6
     optionalDependencies:
-      '@formatjs/cli-native-darwin-arm64': 1.1.42
-      '@formatjs/cli-native-darwin-x64': 1.1.10
-      '@formatjs/cli-native-freebsd-x64': 1.1.3
-      '@formatjs/cli-native-linux-arm64': 1.2.42
-      '@formatjs/cli-native-linux-arm64-musl': 1.0.40
-      '@formatjs/cli-native-linux-x64': 1.1.42
-      '@formatjs/cli-native-linux-x64-musl': 1.0.40
-      '@formatjs/cli-native-win32-arm64': 1.1.10
-      '@formatjs/cli-native-win32-x64': 1.1.43
+      '@formatjs/cli-native-darwin-arm64': 1.1.47
+      '@formatjs/cli-native-darwin-x64': 1.1.15
+      '@formatjs/cli-native-freebsd-x64': 1.1.8
+      '@formatjs/cli-native-linux-arm64': 1.2.47
+      '@formatjs/cli-native-linux-arm64-musl': 1.0.45
+      '@formatjs/cli-native-linux-x64': 1.1.47
+      '@formatjs/cli-native-linux-x64-musl': 1.0.45
+      '@formatjs/cli-native-win32-arm64': 1.1.15
+      '@formatjs/cli-native-win32-x64': 1.1.48
 
   '@formatjs/fast-memoize@3.1.8': {}
 
@@ -4958,11 +4876,11 @@ snapshots:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
 
-  '@formatjs/intl@6.2.1':
+  '@formatjs/intl@6.2.2':
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23
-      intl-messageformat: 12.2.1
+      intl-messageformat: 12.2.2
 
   '@formatjs/ts-transformer@4.5.3':
     dependencies:
@@ -4972,10 +4890,10 @@ snapshots:
       json-stable-stringify: 1.3.0
       typescript: 7.0.2
 
-  '@formatjs/unplugin@2.0.0(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+  '@formatjs/unplugin@2.1.5(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@bazel/runfiles': 6.5.0
-      '@formatjs/cli-lib': 10.6.3
+      '@formatjs/cli-lib': 10.7.0
       '@formatjs/icu-messageformat-parser': 3.5.23
       '@formatjs/ts-transformer': 4.5.3
       '@types/node': 26.6.12
@@ -4987,19 +4905,11 @@ snapshots:
       vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@farmfe/core'
-      - '@glimmer/env'
-      - '@glimmer/reference'
-      - '@glimmer/syntax'
-      - '@glimmer/validator'
       - '@rsbuild/core'
-      - '@vue/compiler-core'
       - bun-types-no-globals
-      - content-tag
       - rolldown
-      - svelte
       - ts-jest
       - unloader
-      - vue
 
   '@hey-api/codegen-cli@0.0.0-next-20260930190945':
     dependencies:
@@ -6503,16 +6413,7 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/fs-extra@11.0.4':
-    dependencies:
-      '@types/jsonfile': 6.1.4
-      '@types/node': 26.6.12
-
   '@types/json-schema@7.0.15': {}
-
-  '@types/jsonfile@6.1.4':
-    dependencies:
-      '@types/node': 26.6.12
 
   '@types/ms@2.1.0': {}
 
@@ -6721,8 +6622,6 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  array-find-index@1.0.2: {}
-
   astral-regex@2.0.0: {}
 
   axe-core@4.14.1: {}
@@ -6874,10 +6773,6 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  currently-unhandled@0.4.1:
-    dependencies:
-      array-find-index: 1.0.2
-
   dayjs@1.11.23: {}
 
   debug@4.4.3(supports-color@10.2.2):
@@ -6954,7 +6849,7 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-plugin-formatjs@8.5.0(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2)):
+  eslint-plugin-formatjs@8.6.0(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
       '@formatjs/icu-messageformat-parser': 3.5.23
       '@formatjs/ts-transformer': 4.5.3
@@ -7106,12 +7001,6 @@ snapshots:
     transitivePeerDependencies:
       - '@clack/prompts'
 
-  fs-extra@11.4.1:
-    dependencies:
-      graceful-fs: 4.2.11
-      jsonfile: 6.2.1
-      universalify: 2.0.1
-
   fsevents@2.3.3:
     optional: true
 
@@ -7239,7 +7128,7 @@ snapshots:
 
   ini@1.3.8: {}
 
-  intl-messageformat@12.2.1:
+  intl-messageformat@12.2.2:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23
@@ -7311,12 +7200,6 @@ snapshots:
       object-keys: 1.1.1
 
   json5@2.2.3: {}
-
-  jsonfile@6.2.1:
-    dependencies:
-      universalify: 2.0.1
-    optionalDependencies:
-      graceful-fs: 4.2.11
 
   jsonify@0.0.1: {}
 
@@ -7408,11 +7291,6 @@ snapshots:
       p-locate: 5.0.0
 
   lodash.truncate@4.4.2: {}
-
-  loud-rejection@2.2.0:
-    dependencies:
-      currently-unhandled: 0.4.1
-      signal-exit: 3.0.7
 
   lru-cache@5.1.1:
     dependencies:
@@ -7773,12 +7651,12 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  react-intl@12.2.3(@types/react@19.3.3)(react@19.3.1):
+  react-intl@12.2.4(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@formatjs/icu-messageformat-parser': 3.5.23
-      '@formatjs/intl': 6.2.1
+      '@formatjs/intl': 6.2.2
       '@types/react': 19.3.3
-      intl-messageformat: 12.2.1
+      intl-messageformat: 12.2.2
       react: 19.3.1
 
   react-remove-scroll-bar@2.3.8(@types/react@19.3.3)(react@19.3.1):
@@ -7890,8 +7768,6 @@ snapshots:
   shebang-regex@3.0.0: {}
 
   shell-quote@1.12.0: {}
-
-  signal-exit@3.0.7: {}
 
   signal-exit@4.1.0: {}
 
@@ -8115,8 +7991,6 @@ snapshots:
   undici-types@8.9.0: {}
 
   unicorn-magic@0.4.1: {}
-
-  universalify@2.0.1: {}
 
   unplugin@3.7.0(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
